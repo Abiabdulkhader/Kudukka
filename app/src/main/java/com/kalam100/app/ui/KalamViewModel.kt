@@ -166,6 +166,13 @@ class KalamViewModel(application: Application) : AndroidViewModel(application) {
         AppIconSwitcher.apply(getApplication(), safeId)
     }
 
+    fun updateGoalAccentTheme(goalId: String, accentTheme: String) {
+        val app = current()
+        val target = app.goals.firstOrNull { it.id == goalId } ?: return
+        val normalized = accentTheme.lowercase().takeIf { it in AppSettings.ALL_ACCENTS }.orEmpty()
+        persist(app.withUpdatedGoal(target.copy(accentTheme = normalized)), synchronous = true, animateIndex = -1)
+    }
+
     fun undo(): UndoAction? {
         if (undoStack.isEmpty()) return null
         val last = undoStack.removeLast()

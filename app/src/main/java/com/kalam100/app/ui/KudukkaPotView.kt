@@ -133,6 +133,13 @@ class KudukkaPotView @JvmOverloads constructor(
         idleAnimator = null
     }
 
+    var showCenterPercent: Boolean = true
+    var accentOverride: String? = null
+    var floatingHero: Boolean = false
+
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val w = width.toFloat()
@@ -141,18 +148,42 @@ class KudukkaPotView @JvmOverloads constructor(
         if (size <= 4f) return
 
         val motion = ValueAnimator.areAnimatorsEnabled()
-        val bobY = if (motion) sin(breathPhase.toDouble()).toFloat() * 1.4f * density else 0f
-        val scaleBreath = if (motion) 1f + sin(breathPhase.toDouble()).toFloat() * 0.015f else 1f
+        val ampPx = if (floatingHero) 3.6f * density else 1.4f * density
+        val bobY = if (motion) sin(breathPhase.toDouble()).toFloat() * ampPx else 0f
+        val scaleBreath = if (motion) 1f + sin(breathPhase.toDouble()).toFloat() * (if (floatingHero) 0.022f else 0.015f) else 1f
         val finalScale = scaleBreath * celebrationScale
 
-        val pal = KalamColors.current(context)
+        val pal = KalamColors.colorsFor(context, accentOverride)
         val tickFill = KalamColors.tickFill(context)
         val tickBright = KalamColors.tickBright(context)
         val onTick = KalamColors.onTick(context)
         val dark = KalamColors.isDark(context)
 
         val cx = w / 2f
-        val cy = h / 2f
+        val cy = h / 2f - (if (floatingHero) size * 0.03f else 0f)
+        val fillFrac = displayedProgress.coerceIn(0f, 1f)
+
+        // Soft floating ground shadow & milestone glow halo for Home hero pot
+        if (floatingHero) {
+            val shadowScale = (1f - (bobY / (16f * density))).coerceIn(0.84f, 1.12f)
+            val shadowAlpha = if (dark) 90 else 38
+            shadowPaint.color = Color.argb(shadowAlpha, 0, 0, 0)
+            val shW = size * 0.28f * shadowScale
+            val shH = size * 0.048f * shadowScale
+            val shY = cy + size * 0.48f
+            canvas.drawOval(cx - shW, shY - shH, cx + shW, shY + shH, shadowPaint)
+
+            val glowColor = if (fillFrac >= 0.25f) tickFill else pal.accent
+            val glowAlpha = if (fillFrac >= 0.99f) 76 else if (fillFrac >= 0.25f) 52 else 34
+            glowPaint.shader = android.graphics.RadialGradient(
+                cx, cy + size * 0.06f, size * 0.48f,
+                Color.argb(glowAlpha, Color.red(glowColor), Color.green(glowColor), Color.blue(glowColor)),
+                Color.TRANSPARENT,
+                Shader.TileMode.CLAMP
+            )
+            canvas.drawCircle(cx, cy + size * 0.06f, size * 0.48f, glowPaint)
+            glowPaint.shader = null
+        }
 
         canvas.save()
         canvas.translate(0f, bobY)
@@ -197,7 +228,6 @@ class KudukkaPotView @JvmOverloads constructor(
         canvas.drawPath(potPath, potBodyPaint)
 
         // Clipped wavy liquid fill (always green!)
-        val fillFrac = displayedProgress.coerceIn(0f, 1f)
         if (fillFrac > 0.004f) {
             val fillBottom = potBottom + bodyH * 0.04f
             val fillTop = potTop + (bodyH * (1f - fillFrac))
@@ -271,12 +301,18 @@ class KudukkaPotView @JvmOverloads constructor(
         )
 
         // Clear centered percentage numeral inside the pot
-        val pctInt = (fillFrac * 100f).toInt().coerceIn(0, 100)
-        val pctY = potTop + bodyH * 0.53f
-        pctPaint.textSize = (size * 0.22f).coerceIn(11f * density, 18f * density)
-        pctPaint.color = if (fillFrac >= 0.52f) onTick else pal.onSurface
-        val baseline = pctY - (pctPaint.descent() + pctPaint.ascent()) / 2f
-        canvas.drawText("$pctInt%", cx, baseline, pctPaint)
+        if (showCenterPercent) {
+            val pctInt = (fillFrac * 100f).toInt().coerceIn(0, 100)
+            val pctY = potTop + bodyH * 0.53f
+            pctPaint.textSize = if (floatingHero) {
+                (size * 0.21f).coerceIn(18f * density, 34f * density)
+            } else {
+                (size * 0.22f).coerceIn(11f * density, 18f * density)
+            }
+            pctPaint.color = if (fillFrac >= 0.52f) onTick else pal.onSurface
+            val baseline = pctY - (pctPaint.descent() + pctPaint.ascent()) / 2f
+            canvas.drawText("$pctInt%", cx, baseline, pctPaint)
+        }
 
         canvas.restore()
     }

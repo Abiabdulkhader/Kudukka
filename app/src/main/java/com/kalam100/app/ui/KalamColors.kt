@@ -230,6 +230,14 @@ object KalamColors {
         return if (isDark(context)) pal.dark else pal.light
     }
 
+    fun colorsFor(context: Context, accentId: String?): PaletteColors {
+        val pal = paletteFor(accentId?.takeIf { it.isNotBlank() } ?: activeAccent)
+        return if (isDark(context)) pal.dark else pal.light
+    }
+
+    fun effectiveAccent(goal: com.kalam100.app.data.GoalBoard, settings: AppSettings): String =
+        goal.accentTheme.lowercase().takeIf { it in AppSettings.ALL_ACCENTS } ?: settings.accentTheme
+
     fun swatchColor(context: Context, accentId: String): Int {
         val pal = paletteFor(accentId)
         return if (isDark(context)) pal.dark.accent else pal.light.accent

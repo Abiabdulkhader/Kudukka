@@ -79,8 +79,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvTitle: TextView
     private lateinit var tvSubtitle: TextView
     private lateinit var btnBoardAppearance: View
-    private lateinit var boardAppearanceDot: View
-    private lateinit var tvBoardAppearance: TextView
+    private lateinit var homeHeroPot: KudukkaPotView
+    private lateinit var boardAppearanceDot: ImageView
     private lateinit var boardIconsCard: MaterialCardView
     private lateinit var divStatsLog: View
     private lateinit var divLogSettings: View
@@ -208,8 +208,8 @@ class MainActivity : AppCompatActivity() {
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.5.4",
-            versionCode = 15,
+            versionName = "2.6.0",
+            versionCode = 16,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -293,8 +293,10 @@ class MainActivity : AppCompatActivity() {
         tvTitle = findViewById(R.id.tvTitle)
         tvSubtitle = findViewById(R.id.tvSubtitle)
         btnBoardAppearance = findViewById(R.id.btnBoardAppearance)
+        homeHeroPot = findViewById(R.id.homeHeroPot)
+        homeHeroPot.floatingHero = true
+        homeHeroPot.showCenterPercent = true
         boardAppearanceDot = findViewById(R.id.boardAppearanceDot)
-        tvBoardAppearance = findViewById(R.id.tvBoardAppearance)
         boardIconsCard = findViewById(R.id.boardIconsCard)
         divStatsLog = findViewById(R.id.divStatsLog)
         divLogSettings = findViewById(R.id.divLogSettings)
@@ -435,7 +437,7 @@ class MainActivity : AppCompatActivity() {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             popView(it, 1.08f)
             popView(boardAppearanceDot, 1.25f)
-            openAppearanceSheet()
+            openPotThemeSheet()
         }
 
         btnHomeSettings.setOnClickListener {
@@ -639,6 +641,9 @@ class MainActivity : AppCompatActivity() {
             showingBoard = true
             applyScreenVisibility(animate = true)
         }
+        val appNow = viewModel.current()
+        KalamColors.activeAccent = KalamColors.effectiveAccent(appNow.activeGoal, appNow.settings)
+        applyAppearancePalette()
         val app = viewModel.current()
         val g = app.activeGoal
         if (com.kalam100.app.data.HabitCalculator.isPotCheckDue(g) && potCheckPromptedGoalIds.add(g.id)) {
@@ -659,11 +664,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showGoalsHome() {
+        val app = viewModel.current()
+        KalamColors.activeAccent = app.settings.accentTheme
+        applyAppearancePalette()
         if (showingBoard) {
             showingBoard = false
             applyScreenVisibility(animate = true)
         }
-        renderGoalsHome(viewModel.current(), animateMeters = true)
+        renderGoalsHome(app, animateMeters = true)
     }
 
     private fun applyScreenVisibility(animate: Boolean) {
@@ -770,12 +778,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render(appState: AppState, animateIndex: Int) {
-        KalamColors.activeAccent = appState.settings.accentTheme
-        applyAppearancePalette()
-        renderGoalsHome(appState, animateMeters = animateIndex != -1)
-
         val goal = appState.activeGoal
         val s = appState.settings
+        KalamColors.activeAccent = if (showingBoard) {
+            KalamColors.effectiveAccent(goal, s)
+        } else {
+            s.accentTheme
+        }
+        applyAppearancePalette()
+        renderGoalsHome(appState, animateMeters = animateIndex != -1)
 
         val minStr = MoneyFormatter.format(goal.minAmount(), s.currencySymbol, s.currencyCode)
         val maxStr = MoneyFormatter.format(goal.maxAmount(), s.currencySymbol, s.currencyCode)
@@ -917,6 +928,23 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun openPotThemeSheet() {
+        val app = viewModel.current()
+        val goal = app.activeGoal
+        Sheets.showPotThemeSheet(
+            activity = this,
+            goal = goal,
+            globalAccent = app.settings.accentTheme
+        ) { accentId, label ->
+            viewModel.updateGoalAccentTheme(goal.id, accentId)
+            val eff = KalamColors.effectiveAccent(viewModel.currentGoal(), viewModel.current().settings)
+            KalamColors.activeAccent = eff
+            applyAppearancePalette()
+            render(viewModel.current(), animateIndex = -1)
+            showSnack(getString(R.string.msg_pot_theme_changed, goal.title, label))
+        }
+    }
+
     private fun applyAppearancePalette() {
         val pal = KalamColors.current(this)
         val cslAccent = android.content.res.ColorStateList.valueOf(pal.accent)
@@ -940,38 +968,40 @@ class MainActivity : AppCompatActivity() {
                 setStroke(dp(1), stroke)
             }
 
-        fun ovalDrawable(color: Int): GradientDrawable =
+        fun ovalDrawable(bg: Int): GradientDrawable =
             GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(color)
+                setColor(bg)
             }
 
-        // Home screen chrome
+        // Home screen chrome (uses global app theme)
+        val homePal = KalamColors.colorsFor(this, viewModel.current().settings.accentTheme)
+        val cslHomeAccent = android.content.res.ColorStateList.valueOf(homePal.accent)
+        val cslHomeOnAccent = android.content.res.ColorStateList.valueOf(homePal.onAccent)
         tvHomeTitle.setTextColor(pal.onSurface)
         tvHomeSubtitle.setTextColor(pal.onSurfaceVariant)
-        btnHomeAppearance.background = pillDrawable(pal.container, pal.outlineVariant, 20)
-        homeAppearanceDot.imageTintList = cslAccent
-        homeSettingsCard.setCardBackgroundColor(pal.container)
-        homeSettingsCard.strokeColor = pal.outlineVariant
+        btnHomeAppearance.background = pillDrawable(homePal.container, homePal.outlineVariant, 20)
+        homeAppearanceDot.imageTintList = cslHomeAccent
+        homeSettingsCard.setCardBackgroundColor(homePal.container)
+        homeSettingsCard.strokeColor = homePal.outlineVariant
         btnHomeSettings.imageTintList = cslOnSurface
-        homeSummaryCard.setCardBackgroundColor(pal.container)
-        homeSummaryCard.strokeColor = pal.outlineVariant
+        homeSummaryCard.setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
+        homeSummaryCard.strokeWidth = 0
         tvHomeTotalLabel.setTextColor(pal.onSurfaceVariant)
         tvHomeTotalSaved.setTextColor(pal.onSurface)
-        tvHomeActiveCount.background = pillDrawable(pal.accentContainer, pal.accentContainerStroke, 14)
-        tvHomeActiveCount.setTextColor(pal.onAccentContainer)
+        tvHomeActiveCount.background = pillDrawable(homePal.accentContainer, homePal.accentContainerStroke, 14)
+        tvHomeActiveCount.setTextColor(homePal.onAccentContainer)
         tvHomeOverallMeta.setTextColor(pal.onSurfaceVariant)
-        fabNewGoal.backgroundTintList = cslAccent
-        fabNewGoal.setTextColor(pal.onAccent)
-        fabNewGoal.iconTint = cslOnAccent
+        fabNewGoal.backgroundTintList = cslHomeAccent
+        fabNewGoal.setTextColor(homePal.onAccent)
+        fabNewGoal.iconTint = cslHomeOnAccent
 
-        // Board screen chrome
+        // Board screen chrome (uses active pot's own theme!)
         btnBackToGoals.imageTintList = cslOnSurface
         tvTitle.setTextColor(pal.onSurface)
         tvSubtitle.setTextColor(pal.onSurfaceVariant)
         btnBoardAppearance.background = pillDrawable(pal.container, pal.outlineVariant, 20)
-        boardAppearanceDot.background = ovalDrawable(pal.accent)
-        tvBoardAppearance.setTextColor(pal.onSurface)
+        boardAppearanceDot.imageTintList = cslAccent
         boardIconsCard.setCardBackgroundColor(pal.container)
         boardIconsCard.strokeColor = pal.outlineVariant
         divStatsLog.setBackgroundColor(pal.outlineVariant)
@@ -1048,35 +1078,65 @@ class MainActivity : AppCompatActivity() {
         val active = appState.activeGoals
         val archived = appState.archivedGoals
 
+        // Home always uses the global app theme
+        KalamColors.activeAccent = s.accentTheme
         val totalSavedAll = active.sumOf { it.totalSaved() }
         val totalGoalAll = active.sumOf { it.totalGoal() }
         val overallFrac = if (totalGoalAll > 0L) {
             (totalSavedAll.toDouble() / totalGoalAll.toDouble()).coerceIn(0.0, 1.0).toFloat()
         } else 0f
+        val overallPct = (overallFrac * 100f).toInt().coerceIn(0, 100)
 
         animateMoney(tvHomeTotalSaved, lastDisplayedHomeTotal, totalSavedAll, s.currencySymbol, s.currencyCode, isHome = true)
-        tvHomeActiveCount.text = if (active.size == 1) {
-            getString(R.string.select_goal_active_singular)
+        tvHomeActiveCount.text = if (active.isEmpty()) {
+            getString(R.string.home_hero_filled, overallPct)
+        } else if (active.size == 1) {
+            "${getString(R.string.home_hero_filled, overallPct)} • ${getString(R.string.select_goal_active_singular)}"
         } else {
-            getString(R.string.select_goal_active_count, active.size)
+            "${getString(R.string.home_hero_filled, overallPct)} • ${getString(R.string.select_goal_active_count, active.size)}"
         }
-        val pctStr = String.format(Locale.US, "%.0f%%", overallFrac * 100f)
-        tvHomeOverallMeta.text = "${MoneyFormatter.format(totalSavedAll, s.currencySymbol, s.currencyCode)} / ${MoneyFormatter.format(totalGoalAll, s.currencySymbol, s.currencyCode)} • $pctStr"
+        tvHomeOverallMeta.text = if (active.isEmpty()) {
+            getString(R.string.home_hero_empty_cta)
+        } else {
+            "${MoneyFormatter.format(totalSavedAll, s.currencySymbol, s.currencyCode)} / ${MoneyFormatter.format(totalGoalAll, s.currencySymbol, s.currencyCode)}"
+        }
+        homeHeroPot.accentOverride = s.accentTheme
+        homeHeroPot.setProgress(overallFrac, animate = animateMeters)
+        homeHeroPot.contentDescription = getString(R.string.a11y_pot_description, overallPct)
+        auroraBackdrop.setProgress(overallFrac)
         homeProgressRing.setProgress(overallFrac, animate = animateMeters)
         homeWavyProgress.setProgress(overallFrac, animate = animateMeters)
 
         goalsHomeList.removeAllViews()
+        val motion = android.animation.ValueAnimator.areAnimatorsEnabled()
+        var animIdx = 0
+
+        fun addCardWithEntrance(card: View) {
+            goalsHomeList.addView(card)
+            if (motion && animateMeters) {
+                card.alpha = 0f
+                card.translationY = dp(18).toFloat()
+                card.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay((animIdx * 45L).coerceAtMost(240L))
+                    .setDuration(280L)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(0.8f))
+                    .start()
+                animIdx++
+            }
+        }
 
         if (active.isNotEmpty()) {
-            goalsHomeList.addView(sectionHeader(getString(R.string.goals_active_section)))
+            goalsHomeList.addView(sectionHeader(getString(R.string.home_pots_section)))
             active.forEach { goal ->
-                goalsHomeList.addView(buildGoalCard(goal, appState, archivedSection = false))
+                addCardWithEntrance(buildGoalCard(goal, appState, archivedSection = false))
             }
         }
         if (archived.isNotEmpty()) {
             goalsHomeList.addView(sectionHeader(getString(R.string.goals_archived_section)))
             archived.forEach { goal ->
-                goalsHomeList.addView(buildGoalCard(goal, appState, archivedSection = true))
+                addCardWithEntrance(buildGoalCard(goal, appState, archivedSection = true))
             }
         }
     }
@@ -1093,25 +1153,50 @@ class MainActivity : AppCompatActivity() {
     private fun buildGoalCard(goal: GoalBoard, appState: AppState, archivedSection: Boolean): View {
         val s = appState.settings
         val complete = goal.isComplete()
+        val effAccent = KalamColors.effectiveAccent(goal, s)
+        val potPal = KalamColors.colorsFor(this, effAccent)
+        val weekStreak = com.kalam100.app.data.HabitCalculator.weeklyStreak(goal)
+        val frac = goal.progressFraction().toFloat().coerceIn(0f, 1f)
+        val pct = (goal.progressPercent()).toInt().coerceIn(0, 100)
+
+        val cardBg = when {
+            archivedSection -> KalamColors.surfaceContainerLow(this@MainActivity)
+            complete -> KalamColors.tickContainer(this@MainActivity)
+            else -> potPal.accentContainer
+        }
+        val cardStroke = when {
+            archivedSection -> KalamColors.outlineVariant(this@MainActivity)
+            complete -> KalamColors.positiveRim(this@MainActivity)
+            else -> potPal.accentContainerStroke
+        }
+        val titleColor = when {
+            archivedSection -> KalamColors.onSurface(this@MainActivity)
+            complete -> KalamColors.onPositiveContainer(this@MainActivity)
+            else -> potPal.onAccentContainer
+        }
+        val subColor = when {
+            archivedSection -> KalamColors.onSurfaceVariant(this@MainActivity)
+            complete -> KalamColors.onPositiveContainer(this@MainActivity)
+            else -> KalamColors.onSurfaceVariant(this@MainActivity)
+        }
+        val pctColor = when {
+            archivedSection -> KalamColors.onSurfaceVariant(this@MainActivity)
+            complete -> KalamColors.positive(this@MainActivity)
+            else -> potPal.accent
+        }
+
         val card = MaterialCardView(this).apply {
-            radius = dp(24).toFloat()
-            cardElevation = 0f
+            radius = dp(28).toFloat()
+            cardElevation = if (archivedSection) 0f else dp(1).toFloat()
             strokeWidth = dp(1)
-            setCardBackgroundColor(
-                if (complete && !archivedSection) KalamColors.positiveContainer(this@MainActivity)
-                else KalamColors.surfaceContainerLow(this@MainActivity)
-            )
-            strokeColor = if (complete && !archivedSection) {
-                KalamColors.positiveRim(this@MainActivity)
-            } else {
-                KalamColors.outlineVariant(this@MainActivity)
-            }
+            setCardBackgroundColor(cardBg)
+            strokeColor = cardStroke
             isClickable = true
             isFocusable = true
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(10) }
+            ).apply { bottomMargin = dp(12) }
         }
         attachExpressiveSpring(card)
 
@@ -1125,20 +1210,39 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
         }
 
+        // Mini floating pot + mini 10x10 dot-grid cluster
+        val visualCluster = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { marginEnd = dp(12) }
+        }
+        val miniPot = KudukkaPotView(this).apply {
+            showCenterPercent = false
+            accentOverride = effAccent
+            floatingHero = false
+            setProgress(frac, animate = false)
+            layoutParams = LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(6) }
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
         val miniBoard = MiniBoardView(this).apply {
             setGoal(goal)
             background = GradientDrawable().apply {
                 cornerRadius = dp(10).toFloat()
                 setColor(
-                    if (complete && !archivedSection) KalamColors.tickContainer(this@MainActivity)
-                    else KalamColors.surfaceContainerHigh(this@MainActivity)
+                    if (archivedSection) KalamColors.surfaceContainerHigh(this@MainActivity)
+                    else KalamColors.surfaceContainer(this@MainActivity)
                 )
-                setStroke(dp(1), KalamColors.outlineVariant(this@MainActivity))
+                setStroke(dp(1), cardStroke)
             }
-            setPadding(dp(4), dp(4), dp(4), dp(4))
-            layoutParams = LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginEnd = dp(12) }
+            setPadding(dp(3), dp(3), dp(3), dp(3))
+            layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
-        val badge = miniBoard
+        visualCluster.addView(miniPot)
+        visualCluster.addView(miniBoard)
 
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1151,48 +1255,52 @@ class MainActivity : AppCompatActivity() {
         }
         titleRow.addView(TextView(this).apply {
             text = goal.title
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            setTextColor(
-                if (complete && !archivedSection) KalamColors.onPositiveContainer(this@MainActivity)
-                else KalamColors.onSurface(this@MainActivity)
-            )
+            setTextColor(titleColor)
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             maxLines = 1
         })
-        val pct = (goal.progressPercent()).toInt().coerceIn(0, 100)
+        if (weekStreak.currentWeeks > 0 && !archivedSection) {
+            titleRow.addView(StreakFlameView(this).apply {
+                setStreak(weekStreak.currentWeeks)
+                layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) }
+                contentDescription = getString(R.string.stats_week_streak)
+            })
+        }
         titleRow.addView(TextView(this).apply {
             text = "$pct%"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             fontFeatureSettings = "tnum"
-            setTextColor(
-                if (archivedSection) KalamColors.onSurfaceVariant(this@MainActivity)
-                else KalamColors.positive(this@MainActivity)
-            )
+            setTextColor(pctColor)
         })
 
         val savedStr = MoneyFormatter.format(goal.totalSaved(), s.currencySymbol, s.currencyCode)
         val totalStr = MoneyFormatter.format(goal.totalGoal(), s.currencySymbol, s.currencyCode)
+        val baseMeta = getString(R.string.goals_meta_format, savedStr, totalStr, goal.checkedCount(), goal.boxCount)
+        val locLabel = goal.potLocationTag.trim()
+        val metaText = if (locLabel.isNotEmpty()) "$baseMeta • $locLabel" else baseMeta
+
         col.addView(titleRow)
         col.addView(TextView(this).apply {
-            text = getString(R.string.goals_meta_format, savedStr, totalStr, goal.checkedCount(), goal.boxCount)
+            text = metaText
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
             fontFeatureSettings = "tnum"
-            setTextColor(
-                if (complete && !archivedSection) KalamColors.onPositiveContainer(this@MainActivity)
-                else KalamColors.onSurfaceVariant(this@MainActivity)
-            )
+            setTextColor(subColor)
             setPadding(0, dp(2), 0, dp(7))
+            maxLines = 2
         })
 
-        // Slim rounded emerald progress bar
-        val frac = goal.progressFraction().toFloat().coerceIn(0f, 1f)
+        // Slim rounded progress bar tinted with pot's theme (green when complete)
         val track = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             background = GradientDrawable().apply {
                 cornerRadius = dp(6).toFloat()
-                setColor(KalamColors.surfaceContainerHigh(this@MainActivity))
+                setColor(
+                    if (archivedSection) KalamColors.surfaceContainerHigh(this@MainActivity)
+                    else KalamColors.surfaceContainer(this@MainActivity)
+                )
             }
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(7))
         }
@@ -1200,10 +1308,7 @@ class MainActivity : AppCompatActivity() {
         track.addView(View(this).apply {
             background = GradientDrawable().apply {
                 cornerRadius = dp(6).toFloat()
-                setColor(
-                    if (archivedSection) KalamColors.onSurfaceVariant(this@MainActivity)
-                    else KalamColors.positive(this@MainActivity)
-                )
+                setColor(pctColor)
             }
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, fillWeight)
         })
@@ -1214,11 +1319,11 @@ class MainActivity : AppCompatActivity() {
 
         val chevron = ImageView(this).apply {
             setImageResource(R.drawable.ic_chevron_right)
-            setColorFilter(KalamColors.onSurfaceVariant(this@MainActivity))
+            setColorFilter(if (archivedSection) KalamColors.onSurfaceVariant(this@MainActivity) else pctColor)
             layoutParams = LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginStart = dp(8) }
         }
 
-        topRow.addView(badge)
+        topRow.addView(visualCluster)
         topRow.addView(col)
         topRow.addView(chevron)
         outer.addView(topRow)

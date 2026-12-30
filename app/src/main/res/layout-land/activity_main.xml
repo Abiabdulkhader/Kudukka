@@ -104,83 +104,77 @@
                 android:id="@+id/homeSummaryCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="26dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="28dp"
                 app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp">
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="8dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <com.kalam100.app.ui.KudukkaPotView
+                        android:id="@+id/homeHeroPot"
+                        android:layout_width="124dp"
+                        android:layout_height="124dp"
+                        android:contentDescription="@string/a11y_pot_description" />
+
+                    <TextView
+                        android:id="@+id/tvHomeTotalLabel"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="2dp"
+                        android:letterSpacing="0.06"
+                        android:text="@string/select_goal_total_label"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
 
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tvHomeTotalSaved"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:text="₹0"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/tvHomeTotalLabel"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:letterSpacing="0.06"
-                                android:text="@string/select_goal_total_label"
-                                android:textColor="?attr/colorOnSurfaceVariant"
-                                android:textSize="9.5sp"
-                                android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvHomeActiveCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_chip_emerald"
+                        android:paddingStart="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="3dp"
+                        android:text="@string/select_goal_active_singular"
+                        android:textColor="@color/m3_on_positive_container"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/tvHomeTotalSaved"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFeatureSettings="tnum"
-                                android:text="₹0"
-                                android:textColor="?attr/colorOnSurface"
-                                android:textSize="28sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvHomeActiveCount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:background="@drawable/bg_chip_emerald"
-                                android:paddingStart="8dp"
-                                android:paddingTop="2dp"
-                                android:paddingEnd="8dp"
-                                android:paddingBottom="2dp"
-                                android:text="@string/select_goal_active_singular"
-                                android:textColor="@color/m3_on_positive_container"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <com.kalam100.app.ui.ProgressRingView
-                            android:id="@+id/homeProgressRing"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp" />
-                    </LinearLayout>
+                    <com.kalam100.app.ui.ProgressRingView
+                        android:id="@+id/homeProgressRing"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone" />
 
                     <com.kalam100.app.ui.WavyProgressView
                         android:id="@+id/homeWavyProgress"
                         android:layout_width="match_parent"
-                        android:layout_height="14dp"
-                        android:layout_marginTop="10dp" />
+                        android:layout_height="12dp"
+                        android:layout_marginTop="8dp" />
 
                     <TextView
                         android:id="@+id/tvHomeOverallMeta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="3dp"
                         android:fontFeatureSettings="tnum"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="11sp" />
@@ -297,32 +291,22 @@
 
                     <LinearLayout
                         android:id="@+id/btnBoardAppearance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="32dp"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
                         android:layout_marginStart="4dp"
                         android:background="@drawable/bg_chip_emerald"
                         android:clickable="true"
+                        android:contentDescription="@string/a11y_pot_theme"
                         android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="10dp">
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
-                        <View
+                        <ImageView
                             android:id="@+id/boardAppearanceDot"
-                            android:layout_width="9dp"
-                            android:layout_height="9dp"
-                            android:layout_marginEnd="5dp"
-                            android:background="@drawable/bg_dot_emerald" />
-
-                        <TextView
-                            android:id="@+id/tvBoardAppearance"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/action_appearance"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_palette" />
                     </LinearLayout>
                 </LinearLayout>
 

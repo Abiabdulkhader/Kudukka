@@ -60,6 +60,7 @@ object AppStateCodec {
             sb.append("      \"lastPotCheckMs\": ").append(g.lastPotCheckMs).append(",\n")
             sb.append("      \"lastPotCheckNote\": ").append(q(g.lastPotCheckNote)).append(",\n")
             sb.append("      \"notificationsEnabled\": ").append(g.notificationsEnabled).append(",\n")
+            sb.append("      \"accentTheme\": ").append(q(g.accentTheme)).append(",\n")
             sb.append("      \"lastStreakNudgeWeekIndex\": ").append(g.lastStreakNudgeWeekIndex).append(",\n")
             sb.append("      \"notifiedMilestones\": [")
             g.notifiedMilestones.sorted().forEachIndexed { i, m ->
@@ -158,7 +159,7 @@ object AppStateCodec {
 
         val goalsList = (root["goals"] as? List<*>)?.mapNotNull { item ->
             val gMap = item as? Map<*, *> ?: return@mapNotNull null
-            parseGoalMap(gMap, GoalBoard.newGoalId())
+            parseGoalMap(gMap, GoalBoard.newGoalId(), settings.accentTheme)
         }.orEmpty()
 
         val goals = if (goalsList.isEmpty()) listOf(GoalBoard()) else goalsList
@@ -236,7 +237,7 @@ object AppStateCodec {
         )
     }
 
-    private fun parseGoalMap(map: Map<*, *>, fallbackId: String): GoalBoard {
+    private fun parseGoalMap(map: Map<*, *>, fallbackId: String, fallbackAccent: String = ""): GoalBoard {
         val id = map.strVal("id", fallbackId).ifBlank { fallbackId }
         val title = map.strVal("title", GoalBoard.DEFAULT_TITLE).ifBlank { GoalBoard.DEFAULT_TITLE }
         val step = map.longVal("stepAmount", GoalBoard.DEFAULT_STEP.toLong()).toInt().coerceIn(1, 100000)
@@ -285,7 +286,12 @@ object AppStateCodec {
                     else -> null
                 }
             }?.toSet().orEmpty(),
-            lastStreakNudgeWeekIndex = map.longVal("lastStreakNudgeWeekIndex", 0L)
+            lastStreakNudgeWeekIndex = map.longVal("lastStreakNudgeWeekIndex", 0L),
+            accentTheme = if (!map.containsKey("accentTheme")) {
+                fallbackAccent
+            } else {
+                map.strVal("accentTheme", "").lowercase().takeIf { it in AppSettings.ALL_ACCENTS } ?: ""
+            }
         )
     }
 

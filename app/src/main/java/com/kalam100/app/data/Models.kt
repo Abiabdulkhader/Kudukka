@@ -64,7 +64,8 @@ data class GoalBoard(
     val lastPotCheckNote: String = "",
     val notificationsEnabled: Boolean = true,
     val notifiedMilestones: Set<Int> = emptySet(),
-    val lastStreakNudgeWeekIndex: Long = 0L
+    val lastStreakNudgeWeekIndex: Long = 0L,
+    val accentTheme: String = "" // "" = inherit global AppSettings.accentTheme
 ) {
     fun amountFor(index: Int): Long {
         if (index !in 1..boxCount) return 0L

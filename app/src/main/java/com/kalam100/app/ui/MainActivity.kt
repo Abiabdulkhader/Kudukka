@@ -60,8 +60,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvHomeTitle: TextView
     private lateinit var tvHomeSubtitle: TextView
     private lateinit var btnHomeAppearance: View
-    private lateinit var homeAppearanceDot: View
-    private lateinit var tvHomeAppearance: TextView
+    private lateinit var homeAppearanceDot: ImageView
     private lateinit var homeSettingsCard: MaterialCardView
     private lateinit var btnHomeSettings: ImageButton
     private lateinit var homeSummaryCard: MaterialCardView
@@ -209,8 +208,8 @@ class MainActivity : AppCompatActivity() {
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.5.2",
-            versionCode = 13,
+            versionName = "2.5.4",
+            versionCode = 15,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -276,7 +275,6 @@ class MainActivity : AppCompatActivity() {
         tvHomeSubtitle = findViewById(R.id.tvHomeSubtitle)
         btnHomeAppearance = findViewById(R.id.btnHomeAppearance)
         homeAppearanceDot = findViewById(R.id.homeAppearanceDot)
-        tvHomeAppearance = findViewById(R.id.tvHomeAppearance)
         homeSettingsCard = findViewById(R.id.homeSettingsCard)
         btnHomeSettings = findViewById(R.id.btnHomeSettings)
         homeSummaryCard = findViewById(R.id.homeSummaryCard)
@@ -911,6 +909,10 @@ class MainActivity : AppCompatActivity() {
             },
             onThemeSelected = { mode ->
                 viewModel.updateTheme(mode)
+            },
+            onIconSelected = { iconId, label ->
+                viewModel.updateAppIcon(iconId)
+                showSnack(getString(R.string.msg_app_icon_changed, label))
             }
         )
     }
@@ -948,8 +950,7 @@ class MainActivity : AppCompatActivity() {
         tvHomeTitle.setTextColor(pal.onSurface)
         tvHomeSubtitle.setTextColor(pal.onSurfaceVariant)
         btnHomeAppearance.background = pillDrawable(pal.container, pal.outlineVariant, 20)
-        homeAppearanceDot.background = ovalDrawable(pal.accent)
-        tvHomeAppearance.setTextColor(pal.onSurface)
+        homeAppearanceDot.imageTintList = cslAccent
         homeSettingsCard.setCardBackgroundColor(pal.container)
         homeSettingsCard.strokeColor = pal.outlineVariant
         btnHomeSettings.imageTintList = cslOnSurface

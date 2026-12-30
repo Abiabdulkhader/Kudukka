@@ -159,6 +159,13 @@ class KalamViewModel(application: Application) : AndroidViewModel(application) {
         persist(app.copy(settings = app.settings.copy(welcomeSeen = true)), synchronous = true, animateIndex = -1)
     }
 
+    fun updateAppIcon(iconId: String) {
+        val safeId = com.kalam100.app.data.AppIconCatalog.validOrDefault(iconId)
+        val app = current()
+        persist(app.copy(settings = app.settings.copy(appIcon = safeId)), synchronous = true, animateIndex = -1)
+        AppIconSwitcher.apply(getApplication(), safeId)
+    }
+
     fun undo(): UndoAction? {
         if (undoStack.isEmpty()) return null
         val last = undoStack.removeLast()

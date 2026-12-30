@@ -363,4 +363,5 @@
     <string name="app_icon_selected_a11y">%1$s, തിരഞ്ഞെടുത്തത്</string>
     <string name="app_icon_note">ഹോം സ്ക്രീനിലെ ഐക്കൺ മാറാൻ അല്പം സമയം എടുത്തേക്കാം. ഇത് നിങ്ങളുടെ ഡാറ്റയെയോ വിഡ്ജറ്റുകളെയോ ബാധിക്കില്ല.</string>
     <string name="msg_app_icon_changed">ആപ്പ് ഐക്കൺ %1$s ആയി മാറ്റി</string>
+    <string name="a11y_appearance_theme">നിറവും തീമും</string>
 </resources>

@@ -363,4 +363,5 @@
     <string name="app_icon_selected_a11y">%1$s, selected</string>
     <string name="app_icon_note">Your home-screen icon may take a moment to update. Switching never affects your data, widgets, or reminders.</string>
     <string name="msg_app_icon_changed">App icon set to %1$s — home screen may take a moment to update</string>
+    <string name="a11y_appearance_theme">Appearance / Theme</string>
 </resources>

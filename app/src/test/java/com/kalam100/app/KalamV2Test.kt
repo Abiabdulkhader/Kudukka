@@ -688,5 +688,40 @@ class KalamV2Test {
         assertTrue(icLauncherRound.contains("@color/ic_alt_9_bg"))
         assertTrue(icLauncherRound.contains("@mipmap/ic_launcher_alt_9_fg"))
     }
+
+    @Test
+    fun perPotThemePersistenceAndMigration() {
+        // Default GoalBoard has empty accentTheme (inherits global theme)
+        val fresh = GoalBoard(id = "g1", title = "Kudukka")
+        assertEquals("", fresh.accentTheme)
+
+        // Per-pot overrides persist independently across JSON export/import
+        val app = AppState(
+            activeGoalId = "g_bike",
+            settings = AppSettings(accentTheme = AppSettings.ACCENT_RED),
+            goals = listOf(
+                GoalBoard(id = "g_home", title = "Kudukka", accentTheme = ""),
+                GoalBoard(id = "g_bike", title = "Bike", accentTheme = AppSettings.ACCENT_PURPLE),
+                GoalBoard(id = "g_travel", title = "Travel", accentTheme = AppSettings.ACCENT_BURGUNDY)
+            )
+        )
+        val decoded = AppStateCodec.decodeAny(AppStateCodec.encodeAppState(app))
+        assertEquals(AppSettings.ACCENT_RED, decoded.settings.accentTheme)
+        assertEquals("", decoded.goals.first { it.id == "g_home" }.accentTheme)
+        assertEquals(AppSettings.ACCENT_PURPLE, decoded.goals.first { it.id == "g_bike" }.accentTheme)
+        assertEquals(AppSettings.ACCENT_BURGUNDY, decoded.goals.first { it.id == "g_travel" }.accentTheme)
+
+        // Upgrading from v2.5.4 JSON (no per-goal accentTheme) inherits global settings.accentTheme
+        val v254Json = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","accentTheme":"burgundy"},"goals":[{"id":"primary","title":"Kudukka","boxCount":100},{"id":"bike","title":"Bike","boxCount":50}]}"""
+        val migrated = AppStateCodec.decodeAny(v254Json)
+        assertEquals(AppSettings.ACCENT_BURGUNDY, migrated.settings.accentTheme)
+        assertEquals(AppSettings.ACCENT_BURGUNDY, migrated.goals.first { it.id == "primary" }.accentTheme)
+        assertEquals(AppSettings.ACCENT_BURGUNDY, migrated.goals.first { it.id == "bike" }.accentTheme)
+
+        // Invalid per-pot theme safely falls back to inheriting global ("")
+        val badGoalJson = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","accentTheme":"green"},"goals":[{"id":"primary","title":"Kudukka","accentTheme":"neon"}]}"""
+        val safeDecoded = AppStateCodec.decodeAny(badGoalJson)
+        assertEquals("", safeDecoded.goals.first().accentTheme)
+    }
 }
 

@@ -223,8 +223,13 @@ class ReminderReceiver : BroadcastReceiver() {
             )
             val openPi = openGoalPendingIntent(context, goal.id, notifId + 3)
 
+            val notifColor = com.kalam100.app.ui.KalamColors.colorsFor(
+                context,
+                com.kalam100.app.ui.KalamColors.effectiveAccent(goal, settings)
+            ).accent
             val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_save)
+                .setColor(notifColor)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -262,9 +267,14 @@ class ReminderReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val openPi = openGoalPendingIntent(context, goal.id, notifId + 3)
+            val notifColor = com.kalam100.app.ui.KalamColors.colorsFor(
+                context,
+                com.kalam100.app.ui.KalamColors.effectiveAccent(goal, settings)
+            ).accent
 
             val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_save)
+                .setColor(notifColor)
                 .setContentTitle(goal.title)
                 .setContentText(context.getString(R.string.notif_streak_nudge_body, streak))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -299,9 +309,14 @@ class ReminderReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val openPi = openGoalPendingIntent(context, goal.id, notifId + 11)
+            val notifColor = com.kalam100.app.ui.KalamColors.colorsFor(
+                context,
+                com.kalam100.app.ui.KalamColors.effectiveAccent(goal, settings)
+            ).accent
 
             val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_save)
+                .setColor(notifColor)
                 .setContentTitle(context.getString(R.string.notif_saved_confirm, addedStr, weekStreak))
                 .setContentText(goal.title)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -332,9 +347,14 @@ class ReminderReceiver : BroadcastReceiver() {
             val body = context.getString(R.string.notif_milestone_body, savedStr, goal.checkedCount(), goal.boxCount)
             val openPi = openGoalPendingIntent(context, goal.id, notifId + 1, openCelebration = milestonePct >= 100)
             val sharePi = openGoalPendingIntent(context, goal.id, notifId + 2, shareAchievement = true)
+            val notifColor = com.kalam100.app.ui.KalamColors.colorsFor(
+                context,
+                com.kalam100.app.ui.KalamColors.effectiveAccent(goal, settings)
+            ).accent
 
             val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_save)
+                .setColor(notifColor)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

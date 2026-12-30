@@ -208,8 +208,8 @@ class MainActivity : AppCompatActivity() {
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.6.0",
-            versionCode = 16,
+            versionName = "2.6.1",
+            versionCode = 17,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -1228,6 +1228,7 @@ class MainActivity : AppCompatActivity() {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         val miniBoard = MiniBoardView(this).apply {
+            accentOverride = effAccent
             setGoal(goal)
             background = GradientDrawable().apply {
                 cornerRadius = dp(10).toFloat()

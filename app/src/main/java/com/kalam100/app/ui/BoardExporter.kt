@@ -134,18 +134,9 @@ object BoardExporter {
 
             val label = goal.amountFor(i).toString()
             if (checked) {
-                val sz = min(cellW, cellH) * 0.26f
-                val checkCy = top + cellHeightOr(cellH) * 0.35f
-                checkPaint.strokeWidth = sz * 0.30f
-                path.reset()
-                path.moveTo(cx - sz * 0.85f, checkCy + sz * 0.06f)
-                path.lineTo(cx - sz * 0.22f, checkCy + sz * 0.62f)
-                path.lineTo(cx + sz * 0.90f, checkCy - sz * 0.60f)
-                canvas.drawPath(path, checkPaint)
-
-                numPaint.textSize = tickedSize
+                numPaint.textSize = untickedSize
                 numPaint.color = onPositive
-                val base = (top + cellH * 0.72f) - (numPaint.descent() + numPaint.ascent()) / 2f
+                val base = cy - (numPaint.descent() + numPaint.ascent()) / 2f
                 canvas.drawText(label, cx, base, numPaint)
             } else {
                 numPaint.textSize = untickedSize

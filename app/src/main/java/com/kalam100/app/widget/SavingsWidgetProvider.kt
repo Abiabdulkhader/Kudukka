@@ -94,14 +94,14 @@ class SavingsWidgetProvider : AppWidgetProvider() {
             justTicked: Boolean
         ) {
             val state = AppRepository(context).load()
-            KalamColors.activeAccent = state.settings.accentTheme
+            val goal = state.activeGoal
+            KalamColors.activeAccent = KalamColors.effectiveAccent(goal, state.settings)
             val accent = KalamColors.positive(context)
             val tickGreen = KalamColors.tickFill(context)
             val onTick = KalamColors.onTick(context)
             val surface = KalamColors.surfaceContainer(context)
             val onSurface = KalamColors.onSurface(context)
             val onSurfaceVar = KalamColors.onSurfaceVariant(context)
-            val goal = state.activeGoal
             val savedStr = MoneyFormatter.format(
                 goal.totalSaved(),
                 state.settings.currencySymbol,

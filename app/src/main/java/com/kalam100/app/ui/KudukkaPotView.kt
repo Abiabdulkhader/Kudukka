@@ -154,9 +154,9 @@ class KudukkaPotView @JvmOverloads constructor(
         val finalScale = scaleBreath * celebrationScale
 
         val pal = KalamColors.colorsFor(context, accentOverride)
-        val tickFill = KalamColors.tickFill(context)
-        val tickBright = KalamColors.tickBright(context)
-        val onTick = KalamColors.onTick(context)
+        val tickFill = pal.accent
+        val tickBright = pal.accentBright
+        val onTick = pal.onAccent
         val dark = KalamColors.isDark(context)
 
         val cx = w / 2f

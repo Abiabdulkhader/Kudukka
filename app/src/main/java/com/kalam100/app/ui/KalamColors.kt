@@ -270,12 +270,12 @@ object KalamColors {
     fun positiveContainerStroke(context: Context): Int = current(context).accentContainerStroke
     fun onPositiveContainer(context: Context): Int = current(context).onAccentContainer
 
-    // ALWAYS-GREEN ticked signal across ALL Appearance themes (Light 5.02:1; Dark 8.55:1)
-    fun tickFill(context: Context): Int = if (isDark(context)) greenPalette.dark.accent else greenPalette.light.accent
-    fun tickBright(context: Context): Int = if (isDark(context)) greenPalette.dark.accentBright else greenPalette.light.accentBright
-    fun tickRim(context: Context): Int = if (isDark(context)) greenPalette.dark.accentRim else greenPalette.light.accentRim
-    fun onTick(context: Context): Int = if (isDark(context)) greenPalette.dark.onAccent else greenPalette.light.onAccent
-    fun tickContainer(context: Context): Int = if (isDark(context)) greenPalette.dark.accentContainer else greenPalette.light.accentContainer
-    fun tickContainerStroke(context: Context): Int = if (isDark(context)) greenPalette.dark.accentContainerStroke else greenPalette.light.accentContainerStroke
-    fun onTickContainer(context: Context): Int = if (isDark(context)) greenPalette.dark.onAccentContainer else greenPalette.light.onAccentContainer
+    // Ticked signal matches the active pot/app theme palette (WCAG AA in both light & dark)
+    fun tickFill(context: Context): Int = current(context).accent
+    fun tickBright(context: Context): Int = current(context).accentBright
+    fun tickRim(context: Context): Int = current(context).accentRim
+    fun onTick(context: Context): Int = current(context).onAccent
+    fun tickContainer(context: Context): Int = current(context).accentContainer
+    fun tickContainerStroke(context: Context): Int = current(context).accentContainerStroke
+    fun onTickContainer(context: Context): Int = current(context).onAccentContainer
 }

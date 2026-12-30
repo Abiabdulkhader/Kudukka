@@ -204,6 +204,14 @@ class SavingsGridView @JvmOverloads constructor(
     private var suggestedPairIndices: Set<Int> = emptySet()
     private var pairPulsePhase = 0f
     private var pairPulseAnimator: ValueAnimator? = null
+    private var tickGlowPhase = 0f
+    private var tickGlowAnimator: ValueAnimator? = null
+    private val glowBurst = mutableMapOf<Int, Float>()
+    private val glowBurstAnimators = mutableMapOf<Int, ValueAnimator>()
+    private val glowFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val glowRect = RectF()
     private val pairHighlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2.0f * density
@@ -238,9 +246,49 @@ class SavingsGridView @JvmOverloads constructor(
             if (idx in 1..goal.boxCount) {
                 animateCellMorph(idx, if (goal.isTicked(idx)) 1f else 0f)
                 triggerNeighborWave(idx)
-                if (goal.isTicked(idx)) spawnTileSparks(idx)
+                if (goal.isTicked(idx)) {
+                    spawnTileSparks(idx)
+                    animateGlowBurst(idx)
+                }
             }
         }
+        startTickGlowIfAllowed()
+    }
+
+    private fun startTickGlowIfAllowed() {
+        if (!ValueAnimator.areAnimatorsEnabled() || goal.checkedCount() == 0 || tickGlowAnimator?.isRunning == true) return
+        tickGlowAnimator = ValueAnimator.ofFloat(0f, (2.0 * PI).toFloat()).apply {
+            duration = 2600L
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = android.view.animation.LinearInterpolator()
+            addUpdateListener {
+                tickGlowPhase = it.animatedValue as Float
+                if (goal.checkedCount() > 0) invalidate()
+            }
+            start()
+        }
+    }
+
+    private fun stopTickGlow() {
+        tickGlowAnimator?.cancel()
+        tickGlowAnimator = null
+    }
+
+    private fun animateGlowBurst(index: Int) {
+        glowBurstAnimators[index]?.cancel()
+        if (!ValueAnimator.areAnimatorsEnabled()) return
+        glowBurst[index] = 1f
+        val va = ValueAnimator.ofFloat(1f, 0f).apply {
+            duration = 900L
+            interpolator = DecelerateInterpolator(1.6f)
+            addUpdateListener { anim ->
+                val v = anim.animatedValue as Float
+                if (v <= 0.01f) glowBurst.remove(index) else glowBurst[index] = v
+                invalidate()
+            }
+            start()
+        }
+        glowBurstAnimators[index] = va
     }
 
     private fun startPairPulseIfAllowed() {
@@ -277,6 +325,7 @@ class SavingsGridView @JvmOverloads constructor(
             triggerNeighborWave(animateIndex)
             if (nowTicked) {
                 spawnTileSparks(animateIndex)
+                animateGlowBurst(animateIndex)
             }
             val newCount = goal.checkedCount()
             val hitMilestone = nowTicked && newCount > prevCount && isMilestone(newCount, goal.boxCount)
@@ -287,6 +336,9 @@ class SavingsGridView @JvmOverloads constructor(
         } else {
             animators.values.forEach { it.cancel() }
             animators.clear()
+            glowBurstAnimators.values.forEach { it.cancel() }
+            glowBurstAnimators.clear()
+            glowBurst.clear()
             rippleAnimator?.cancel()
             tickProgress.clear()
             scaleAnim.clear()
@@ -308,6 +360,12 @@ class SavingsGridView @JvmOverloads constructor(
             } else {
                 touchHelper.invalidateRoot()
             }
+        }
+
+        if (goal.checkedCount() > 0 && visibility == VISIBLE) {
+            startTickGlowIfAllowed()
+        } else {
+            stopTickGlow()
         }
 
         requestLayout()
@@ -556,15 +614,20 @@ class SavingsGridView @JvmOverloads constructor(
         val untickedFill = KalamColors.tileUnticked(context)
         val untickedStroke = KalamColors.tileUntickedStroke(context)
         val untickedText = KalamColors.tileUntickedText(context)
-        // ALWAYS GREEN for ticked boxes across every Appearance theme
+        // Ticked boxes match the active pot/app theme palette
         val positiveFill = KalamColors.tickFill(context)
         val positiveRim = KalamColors.tickRim(context)
         val onPositive = KalamColors.onTick(context)
         val noteDotColor = KalamColors.tickFill(context)
         val pairAccent = KalamColors.positive(context)
-        val pulseAlpha = if (ValueAnimator.areAnimatorsEnabled()) {
+        val animEnabled = ValueAnimator.areAnimatorsEnabled()
+        val pulseAlpha = if (animEnabled) {
             (115 + (sin(pairPulsePhase.toDouble()) * 90).toInt()).coerceIn(60, 225)
         } else 190
+        // Slow subtle breathing wave for ticked boxes (0.0 .. 1.0); static 0.45 with reduced-motion
+        val breathWave = if (animEnabled) {
+            (0.5 + 0.5 * sin(tickGlowPhase.toDouble())).toFloat()
+        } else 0.45f
 
         pressPaint.color = positiveFill
         ripplePaint.color = Color.argb(
@@ -581,7 +644,6 @@ class SavingsGridView @JvmOverloads constructor(
         val maxLabel = goal.maxAmount().toString()
         val fontScale = resources.configuration.fontScale.coerceIn(0.9f, 1.35f)
         val untickedTextSize = fitTextSize(maxLabel, cellWidth * 0.78f, cellHeight * 0.42f * fontScale)
-        val tickedTextSize = fitTextSize(maxLabel, cellWidth * 0.70f, cellHeight * 0.30f * fontScale)
 
         for (i in 1..goal.boxCount) {
             val zeroIdx = i - 1
@@ -608,10 +670,22 @@ class SavingsGridView @JvmOverloads constructor(
 
             tileRect.set(left, top, left + cellWidth, top + cellHeight)
 
-            // Soft glowing positive-green halo ring on completed pills
+            // Subtle breathing outer glow on ticked boxes + stronger burst on newly ticked box
             if (progress > 0.2f) {
+                val burst = glowBurst[i] ?: 0f
+                val expand = (1.6f + 1.8f * breathWave + 3.2f * burst) * density
+                val glowAlpha = ((28 + 38 * breathWave + 64 * burst) * progress * dimAlpha).toInt().coerceIn(0, 140)
+                glowRect.set(left - expand, top - expand, left + cellWidth + expand, top + cellHeight + expand)
+                glowFillPaint.color = Color.argb(
+                    glowAlpha,
+                    Color.red(positiveRim),
+                    Color.green(positiveRim),
+                    Color.blue(positiveRim)
+                )
+                canvas.drawRoundRect(glowRect, cornerRadius + expand * 0.6f, cornerRadius + expand * 0.6f, glowFillPaint)
+
                 haloPaint.color = Color.argb(
-                    (70 * progress * dimAlpha).toInt(),
+                    ((55 + 45 * breathWave + 85 * burst) * progress * dimAlpha).toInt().coerceIn(0, 195),
                     Color.red(positiveRim),
                     Color.green(positiveRim),
                     Color.blue(positiveRim)
@@ -641,31 +715,12 @@ class SavingsGridView @JvmOverloads constructor(
                 canvas.drawRoundRect(tileRect, cornerRadius, cornerRadius, pressPaint)
             }
 
+            // Centered bold amount on BOTH unticked and ticked boxes (no checkmark)
             val label = goal.amountFor(i).toString()
-            if (progress < 0.45f) {
-                val alphaFactor = ((1f - (progress / 0.45f)) * dimAlpha).coerceIn(0f, 1f)
-                numberPaint.textSize = untickedTextSize
-                numberPaint.color = withAlpha(untickedText, alphaFactor)
-                val baseline = cy - (numberPaint.descent() + numberPaint.ascent()) / 2f
-                canvas.drawText(label, cx, baseline, numberPaint)
-            } else {
-                val alphaFactor = (((progress - 0.35f) / 0.65f) * dimAlpha).coerceIn(0f, 1f)
-                val checkSize = min(cellWidth, cellHeight) * 0.26f
-                val checkCy = top + cellHeight * 0.34f
-                checkPaint.strokeWidth = (checkSize * 0.30f).coerceAtLeast(1.8f * density)
-                checkPaint.color = withAlpha(onPositive, alphaFactor)
-                checkPath.reset()
-                checkPath.moveTo(cx - checkSize * 0.85f, checkCy + checkSize * 0.06f)
-                checkPath.lineTo(cx - checkSize * 0.22f, checkCy + checkSize * 0.62f)
-                checkPath.lineTo(cx + checkSize * 0.90f, checkCy - checkSize * 0.60f)
-                canvas.drawPath(checkPath, checkPaint)
-
-                numberPaint.textSize = tickedTextSize
-                numberPaint.color = withAlpha(onPositive, alphaFactor)
-                val textY = top + cellHeight * 0.72f
-                val baseline = textY - (numberPaint.descent() + numberPaint.ascent()) / 2f
-                canvas.drawText(label, cx, baseline, numberPaint)
-            }
+            numberPaint.textSize = untickedTextSize
+            numberPaint.color = withAlpha(lerpColor(untickedText, onPositive, progress), dimAlpha)
+            val baseline = cy - (numberPaint.descent() + numberPaint.ascent()) / 2f
+            canvas.drawText(label, cx, baseline, numberPaint)
 
             if (!goal.notes[i].isNullOrBlank()) {
                 noteDotPaint.color = withAlpha(if (progress > 0.5f) onPositive else noteDotColor, dimAlpha)
@@ -772,16 +827,26 @@ class SavingsGridView @JvmOverloads constructor(
 
     override fun onVisibilityChanged(changedView: View, visibility: Int) {
         super.onVisibilityChanged(changedView, visibility)
-        if (visibility == VISIBLE) startPairPulseIfAllowed() else stopPairPulse()
+        if (visibility == VISIBLE) {
+            startPairPulseIfAllowed()
+            startTickGlowIfAllowed()
+        } else {
+            stopPairPulse()
+            stopTickGlow()
+        }
     }
 
     override fun onDetachedFromWindow() {
         handler.removeCallbacks(longPressRunnable)
         animators.values.forEach { it.cancel() }
+        glowBurstAnimators.values.forEach { it.cancel() }
+        glowBurstAnimators.clear()
+        glowBurst.clear()
         rippleAnimator?.cancel()
         particleAnimator?.cancel()
         pressAnimator?.cancel()
         stopPairPulse()
+        stopTickGlow()
         super.onDetachedFromWindow()
     }
 

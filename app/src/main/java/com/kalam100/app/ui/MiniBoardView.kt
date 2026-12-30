@@ -10,7 +10,7 @@ import kotlin.math.min
 
 /**
  * Tiny crisp dot-grid preview of a goal's board shown on each home card.
- * Ticked dots are ALWAYS positive green; unticked dots stay uniform neutral.
+ * Ticked dots match that pot's theme; unticked dots stay uniform neutral.
  */
 class MiniBoardView @JvmOverloads constructor(
     context: Context,
@@ -18,6 +18,7 @@ class MiniBoardView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
+    var accentOverride: String? = null
     private var goal: GoalBoard = GoalBoard()
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
 
@@ -40,7 +41,7 @@ class MiniBoardView @JvmOverloads constructor(
         val startX = paddingLeft + stepX / 2f
         val startY = paddingTop + stepY / 2f
 
-        val tickColor = KalamColors.tickFill(context)
+        val tickColor = KalamColors.colorsFor(context, accentOverride).accent
         val neutralColor = KalamColors.outlineVariant(context)
 
         for (i in 1..goal.boxCount) {

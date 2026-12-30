@@ -278,7 +278,8 @@ data class AppSettings(
     val quietEndHour: Int = 7,
     val streakNudgeEnabled: Boolean = true,
     val milestoneNotifEnabled: Boolean = true,
-    val welcomeSeen: Boolean = false
+    val welcomeSeen: Boolean = false,
+    val appIcon: String = AppIconCatalog.DEFAULT_ID
 ) {
     fun currencyPillText(): String = CurrencyCatalog.pillLabel(currencyCode, currencySymbol)
 

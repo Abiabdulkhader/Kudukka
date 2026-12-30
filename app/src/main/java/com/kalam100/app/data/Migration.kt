@@ -35,7 +35,8 @@ object AppStateCodec {
         sb.append("    \"quietEndHour\": ").append(s.quietEndHour).append(",\n")
         sb.append("    \"streakNudgeEnabled\": ").append(s.streakNudgeEnabled).append(",\n")
         sb.append("    \"milestoneNotifEnabled\": ").append(s.milestoneNotifEnabled).append(",\n")
-        sb.append("    \"welcomeSeen\": ").append(s.welcomeSeen).append("\n")
+        sb.append("    \"welcomeSeen\": ").append(s.welcomeSeen).append(",\n")
+        sb.append("    \"appIcon\": ").append(q(s.appIcon)).append("\n")
         sb.append("  },\n")
 
         // Goals
@@ -151,7 +152,8 @@ object AppStateCodec {
                 settingsMap.boolVal("welcomeSeen", true)
             } else {
                 true // Existing users upgrading from v2.5.1 or earlier must NOT be forced through welcome
-            }
+            },
+            appIcon = AppIconCatalog.validOrDefault(settingsMap?.strVal("appIcon", AppIconCatalog.DEFAULT_ID))
         )
 
         val goalsList = (root["goals"] as? List<*>)?.mapNotNull { item ->

@@ -36,7 +36,7 @@ Your goal is a board of **100 boxes**. Every week, tick **one small + one large*
 - 📅 Weekly saving day, streaks, gentle catch-up · 🔮 Finish-date forecast
 - 🎯 Multiple goals · 💱 14 currencies + custom · 🌙 dark/light + 4 themes
 - 📱 Widget with one-tap Tick both · 🔔 smart reminders · 💾 backup & restore
-- 🌍 English + Malayalam in-app · ♿ TalkBack accessible
+- 🎨 12 alternate app icons to choose in Settings · 🌍 English + Malayalam in-app · ♿ TalkBack accessible
 
 ## ⬇️ Download
 

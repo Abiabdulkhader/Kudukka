@@ -11,8 +11,8 @@ android {
         applicationId = "com.kalam100.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 14
-        versionName = "2.5.3"
+        versionCode = 15
+        versionName = "2.5.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

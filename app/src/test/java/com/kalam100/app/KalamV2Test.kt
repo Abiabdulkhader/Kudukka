@@ -1,5 +1,7 @@
 package com.kalam100.app
 
+import com.kalam100.app.data.AppIconCatalog
+
 import com.kalam100.app.data.AppSettings
 import com.kalam100.app.data.AppState
 import com.kalam100.app.data.AppStateCodec
@@ -635,6 +637,39 @@ class KalamV2Test {
         assertFalse(AppStateCodec.decodeAny(freshEncoded).settings.welcomeSeen)
         val seenEncoded = AppStateCodec.encodeAppState(AppState(settings = AppSettings(welcomeSeen = true)))
         assertTrue(AppStateCodec.decodeAny(seenEncoded).settings.welcomeSeen)
+    }
+
+    @Test
+    fun appIconCatalogPersistenceAndManifestAliases() {
+        // Catalog must have Default + 12 alternate icons with unique IDs & aliases
+        assertEquals(13, AppIconCatalog.all.size)
+        assertEquals(13, AppIconCatalog.allIds.size)
+        assertEquals(13, AppIconCatalog.all.map { it.aliasRelativeName }.toSet().size)
+        assertEquals(AppIconCatalog.DEFAULT_ID, AppIconCatalog.validOrDefault(null))
+        assertEquals(AppIconCatalog.DEFAULT_ID, AppIconCatalog.validOrDefault("nonexistent"))
+        assertEquals("icon_7", AppIconCatalog.validOrDefault("icon_7"))
+
+        // JSON persistence round-trip + safe fallback for v2.5.2 JSON without appIcon
+        val encoded = AppStateCodec.encodeAppState(AppState(settings = AppSettings(appIcon = "icon_5")))
+        assertEquals("icon_5", AppStateCodec.decodeAny(encoded).settings.appIcon)
+        val oldJson = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR"},"goals":[{"id":"primary","title":"Kudukka"}]}"""
+        assertEquals(AppIconCatalog.DEFAULT_ID, AppStateCodec.decodeAny(oldJson).settings.appIcon)
+
+        // Verify AndroidManifest declares all 13 activity-alias entries with EXACTLY 1 enabled="true"
+        val candidates = listOf(
+            java.io.File("src/main/AndroidManifest.xml"),
+            java.io.File("app/src/main/AndroidManifest.xml")
+        )
+        val manifest = candidates.firstOrNull { it.exists() }
+        assertNotNull(manifest)
+        val xml = manifest!!.readText()
+        for (opt in AppIconCatalog.all) {
+            assertTrue("Missing alias ${opt.aliasRelativeName}", xml.contains("""android:name="${opt.aliasRelativeName}""""))
+        }
+        val aliasBlocks = Regex("""<activity-alias[\s\S]*?</activity-alias>""").findAll(xml).map { it.value }.toList()
+        assertEquals(13, aliasBlocks.size)
+        val enabledCount = aliasBlocks.count { it.contains("""android:enabled="true"""") }
+        assertEquals("Exactly one launcher activity-alias must be enabled by default", 1, enabledCount)
     }
 }
 

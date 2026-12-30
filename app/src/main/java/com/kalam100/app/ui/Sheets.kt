@@ -758,15 +758,6 @@ object Sheets {
             else -> activity.getString(R.string.language_system)
         }
 
-        val activeIconOpt = com.kalam100.app.data.AppIconCatalog.find(s.appIcon)
-        val activeIconLabel = if (activeIconOpt.number == 0) {
-            activity.getString(R.string.app_icon_default)
-        } else {
-            activity.getString(R.string.app_icon_label, activeIconOpt.number)
-        }
-        list.addView(settingRow(activity, activity.getString(R.string.settings_app_icon), activeIconLabel) {
-            dialog.dismiss(); onAppIcon()
-        })
         list.addView(settingRow(activity, activity.getString(R.string.settings_currency), s.currencyPillText()) {
             dialog.dismiss(); onCurrency()
         })
@@ -960,20 +951,27 @@ object Sheets {
         activity: AppCompatActivity,
         state: AppState,
         onAccentSelected: (accentId: String, label: String) -> Unit,
-        onThemeSelected: (themeMode: String) -> Unit
+        onThemeSelected: (themeMode: String) -> Unit,
+        onIconSelected: (iconId: String, label: String) -> Unit = { _, _ -> }
     ) {
         val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
         val root = sheetContainer(activity)
         root.addView(sheetHandle(activity))
         root.addView(sheetTitle(activity, activity.getString(R.string.action_appearance)))
-        root.addView(TextView(activity).apply {
+
+        val scroll = ScrollView(activity)
+        val body = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+
+        body.addView(TextView(activity).apply {
             text = activity.getString(R.string.appearance_subtitle)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setTextColor(KalamColors.onSurfaceVariant(activity))
             setPadding(0, dp(activity, 2), 0, dp(activity, 14))
         })
 
-        root.addView(TextView(activity).apply {
+        body.addView(TextView(activity).apply {
             text = activity.getString(R.string.appearance_color_label).uppercase(Locale.getDefault())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             letterSpacing = 0.08f
@@ -1057,11 +1055,11 @@ object Sheets {
                 onAccentSelected(id, label)
                 dialog.dismiss()
             }
-            root.addView(card)
+            body.addView(card)
         }
 
         // Quick Brightness pills: System / Light / Dark
-        root.addView(TextView(activity).apply {
+        body.addView(TextView(activity).apply {
             text = activity.getString(R.string.appearance_mode_label).uppercase(Locale.getDefault())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             letterSpacing = 0.08f
@@ -1103,8 +1101,30 @@ object Sheets {
                 }
             })
         }
-        root.addView(modesRow)
+        body.addView(modesRow)
 
+        // App icon section grouped right inside Appearance
+        body.addView(TextView(activity).apply {
+            text = activity.getString(R.string.settings_app_icon).uppercase(Locale.getDefault())
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            letterSpacing = 0.08f
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            setTextColor(KalamColors.onSurfaceVariant(activity))
+            setPadding(dp(activity, 4), dp(activity, 16), 0, dp(activity, 4))
+        })
+        body.addView(TextView(activity).apply {
+            text = activity.getString(R.string.app_icon_note)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            setTextColor(KalamColors.onSurfaceVariant(activity))
+            setPadding(dp(activity, 4), 0, dp(activity, 4), dp(activity, 10))
+        })
+        body.addView(buildAppIconGrid(activity, state.settings.appIcon) { iconId, label ->
+            dialog.dismiss()
+            onIconSelected(iconId, label)
+        })
+
+        scroll.addView(body)
+        root.addView(scroll)
         dialog.setContentView(root)
         dialog.show()
     }
@@ -1982,12 +2002,26 @@ object Sheets {
         })
 
         val scroll = ScrollView(activity)
+        scroll.addView(buildAppIconGrid(activity, currentIconId) { iconId, label ->
+            dialog.dismiss()
+            onSelected(iconId, label)
+        })
+        root.addView(scroll)
+        dialog.setContentView(root)
+        dialog.show()
+    }
+
+    private fun buildAppIconGrid(
+        activity: AppCompatActivity,
+        currentIconId: String,
+        onSelected: (iconId: String, label: String) -> Unit
+    ): LinearLayout {
         val gridWrap = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, 0, 0, dp(activity, 8))
         }
 
-        val options = com.kalam100.app.data.AppIconCatalog.all
+        val options = com.kalam100.app.data.AppIconCatalog.pickerOptions
         val selectedId = com.kalam100.app.data.AppIconCatalog.validOrDefault(currentIconId)
         val columns = 4
         var row: LinearLayout? = null
@@ -2006,7 +2040,11 @@ object Sheets {
                 gridWrap.addView(row)
             }
 
-            val isSelected = opt.id == selectedId
+            val isSelected = if (opt.id == com.kalam100.app.data.AppIconCatalog.DEFAULT_ID) {
+                com.kalam100.app.data.AppIconCatalog.isSameAsDefault(selectedId)
+            } else {
+                opt.id == selectedId
+            }
             val label = if (opt.number == 0) {
                 activity.getString(R.string.app_icon_default)
             } else {
@@ -2035,7 +2073,6 @@ object Sheets {
                 }
                 setOnClickListener {
                     it.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-                    dialog.dismiss()
                     if (!isSelected) onSelected(opt.id, label)
                 }
             }
@@ -2107,9 +2144,6 @@ object Sheets {
             }
         }
 
-        scroll.addView(gridWrap)
-        root.addView(scroll)
-        dialog.setContentView(root)
-        dialog.show()
+        return gridWrap
     }
 }

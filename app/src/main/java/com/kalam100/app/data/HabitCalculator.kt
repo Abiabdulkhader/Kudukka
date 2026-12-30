@@ -298,4 +298,42 @@ object HabitCalculator {
         if (today != effectiveSavingDay(goal, settings)) return false
         return !isPairTickedInWeek(goal, nowMs, timeZone)
     }
+
+    enum class MoneyPlaceKind { KUDUKKA, BANK, CUSTOM }
+
+    /**
+     * Maps persisted `potLocationTag` / `potLocationNote` (including legacy v2.5.x tags)
+     * into the 3-option money-place selector: Kudukka, Bank, or Custom.
+     */
+    fun moneyPlaceKind(tag: String): MoneyPlaceKind = when (tag.trim().lowercase()) {
+        TAG_BANK -> MoneyPlaceKind.BANK
+        TAG_RD, TAG_OTHER, "custom" -> MoneyPlaceKind.CUSTOM
+        else -> MoneyPlaceKind.KUDUKKA // "", "cash" -> Kudukka clay pot
+    }
+
+    fun customMoneyPlaceName(tag: String, note: String): String {
+        val cleanNote = note.trim()
+        return when (tag.trim().lowercase()) {
+            TAG_RD -> if (cleanNote.isNotEmpty() && !cleanNote.equals("rd", ignoreCase = true)) "RD • $cleanNote" else "RD"
+            TAG_OTHER, "custom" -> cleanNote
+            else -> ""
+        }
+    }
+
+    fun moneyPlaceDisplayLabel(
+        tag: String,
+        note: String,
+        kudukkaLabel: String,
+        bankLabel: String,
+        customFallbackLabel: String
+    ): String = when (moneyPlaceKind(tag)) {
+        MoneyPlaceKind.KUDUKKA -> kudukkaLabel
+        MoneyPlaceKind.BANK -> bankLabel
+        MoneyPlaceKind.CUSTOM -> customMoneyPlaceName(tag, note).ifBlank { customFallbackLabel }
+    }
+
+    fun moneyPlaceInitial(name: String): String {
+        val first = name.trim().firstOrNull { it.isLetterOrDigit() } ?: return "C"
+        return first.uppercaseChar().toString()
+    }
 }

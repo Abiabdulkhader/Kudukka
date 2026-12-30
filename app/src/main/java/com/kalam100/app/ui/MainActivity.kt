@@ -108,6 +108,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var streakFlame: StreakFlameView
     private lateinit var tvStripStreak: TextView
     private lateinit var tvStripMeta: TextView
+    private lateinit var btnMoneyPlace: android.widget.FrameLayout
+    private lateinit var ivMoneyPlaceIcon: ImageView
+    private lateinit var tvMoneyPlaceInitial: TextView
     private lateinit var kudukkaPot: KudukkaPotView
     private lateinit var wavyProgress: WavyProgressView
     private lateinit var savingsGrid: SavingsGridView
@@ -208,8 +211,8 @@ class MainActivity : AppCompatActivity() {
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.6.1",
-            versionCode = 17,
+            versionName = "2.6.2",
+            versionCode = 18,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -332,6 +335,9 @@ class MainActivity : AppCompatActivity() {
         btnShare = findViewById(R.id.btnShare)
         btnStats = findViewById(R.id.btnStats)
         btnHistory = findViewById(R.id.btnHistory)
+        btnMoneyPlace = findViewById(R.id.btnMoneyPlace)
+        ivMoneyPlaceIcon = findViewById(R.id.ivMoneyPlaceIcon)
+        tvMoneyPlaceInitial = findViewById(R.id.tvMoneyPlaceInitial)
         btnSettings = findViewById(R.id.btnSettings)
     }
 
@@ -548,6 +554,16 @@ class MainActivity : AppCompatActivity() {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             popView(it, 1.20f)
             Sheets.showStatsSheet(this, viewModel.currentGoal(), viewModel.current().settings, viewModel.currentStats())
+        }
+        btnMoneyPlace.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            popView(it, 1.12f)
+            val g = viewModel.currentGoal()
+            Sheets.showMoneyPlacePopup(this, it, g) { tag, note, displayLabel ->
+                viewModel.updateGoalHabit(g.id, g.savingDayOfWeek, tag, note)
+                updateMoneyPlaceButton(viewModel.currentGoal())
+                showSnack(getString(R.string.msg_money_place_updated, displayLabel))
+            }
         }
         kudukkaPot.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -802,6 +818,7 @@ class MainActivity : AppCompatActivity() {
         val frac = goal.progressFraction().toFloat()
         val pctInt = (frac * 100f).toInt().coerceIn(0, 100)
         auroraBackdrop.setProgress(frac)
+        updateMoneyPlaceButton(goal)
         kudukkaPot.setProgress(frac, animate = animateIndex != -1)
         kudukkaPot.contentDescription = getString(R.string.a11y_pot_description, pctInt)
         wavyProgress.setProgress(frac, animate = animateIndex != -1)
@@ -942,6 +959,55 @@ class MainActivity : AppCompatActivity() {
             applyAppearancePalette()
             render(viewModel.current(), animateIndex = -1)
             showSnack(getString(R.string.msg_pot_theme_changed, goal.title, label))
+        }
+    }
+
+    private fun updateMoneyPlaceButton(goal: GoalBoard) {
+        val pal = KalamColors.current(this)
+        val kind = com.kalam100.app.data.HabitCalculator.moneyPlaceKind(goal.potLocationTag)
+        val label = com.kalam100.app.data.HabitCalculator.moneyPlaceDisplayLabel(
+            goal.potLocationTag,
+            goal.potLocationNote,
+            getString(R.string.money_place_kudukka),
+            getString(R.string.money_place_bank),
+            getString(R.string.money_place_custom)
+        )
+        btnMoneyPlace.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(pal.accentContainer)
+            setStroke(dp(1), pal.accentContainerStroke)
+        }
+        btnMoneyPlace.contentDescription = getString(R.string.a11y_money_place, label)
+        when (kind) {
+            com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.KUDUKKA -> {
+                ivMoneyPlaceIcon.visibility = View.VISIBLE
+                tvMoneyPlaceInitial.visibility = View.GONE
+                ivMoneyPlaceIcon.setImageResource(R.drawable.ic_place_pot)
+                ivMoneyPlaceIcon.imageTintList = android.content.res.ColorStateList.valueOf(pal.accent)
+            }
+            com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.BANK -> {
+                ivMoneyPlaceIcon.visibility = View.VISIBLE
+                tvMoneyPlaceInitial.visibility = View.GONE
+                ivMoneyPlaceIcon.setImageResource(R.drawable.ic_place_bank)
+                ivMoneyPlaceIcon.imageTintList = android.content.res.ColorStateList.valueOf(pal.accent)
+            }
+            com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.CUSTOM -> {
+                val customName = com.kalam100.app.data.HabitCalculator.customMoneyPlaceName(
+                    goal.potLocationTag,
+                    goal.potLocationNote
+                )
+                if (customName.isNotBlank()) {
+                    ivMoneyPlaceIcon.visibility = View.GONE
+                    tvMoneyPlaceInitial.visibility = View.VISIBLE
+                    tvMoneyPlaceInitial.text = com.kalam100.app.data.HabitCalculator.moneyPlaceInitial(customName)
+                    tvMoneyPlaceInitial.setTextColor(pal.accent)
+                } else {
+                    ivMoneyPlaceIcon.visibility = View.VISIBLE
+                    tvMoneyPlaceInitial.visibility = View.GONE
+                    ivMoneyPlaceIcon.setImageResource(R.drawable.ic_place_edit)
+                    ivMoneyPlaceIcon.imageTintList = android.content.res.ColorStateList.valueOf(pal.accent)
+                }
+            }
         }
     }
 
@@ -1280,7 +1346,15 @@ class MainActivity : AppCompatActivity() {
         val savedStr = MoneyFormatter.format(goal.totalSaved(), s.currencySymbol, s.currencyCode)
         val totalStr = MoneyFormatter.format(goal.totalGoal(), s.currencySymbol, s.currencyCode)
         val baseMeta = getString(R.string.goals_meta_format, savedStr, totalStr, goal.checkedCount(), goal.boxCount)
-        val locLabel = goal.potLocationTag.trim()
+        val locLabel = if (goal.potLocationTag.isNotBlank()) {
+            com.kalam100.app.data.HabitCalculator.moneyPlaceDisplayLabel(
+                goal.potLocationTag,
+                goal.potLocationNote,
+                getString(R.string.money_place_kudukka),
+                getString(R.string.money_place_bank),
+                getString(R.string.money_place_custom)
+            )
+        } else ""
         val metaText = if (locLabel.isNotEmpty()) "$baseMeta • $locLabel" else baseMeta
 
         col.addView(titleRow)

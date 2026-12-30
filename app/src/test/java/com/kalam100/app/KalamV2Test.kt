@@ -7,6 +7,7 @@ import com.kalam100.app.data.AppState
 import com.kalam100.app.data.AppStateCodec
 import com.kalam100.app.data.CurrencyCatalog
 import com.kalam100.app.data.GoalBoard
+import com.kalam100.app.data.HabitCalculator
 import com.kalam100.app.data.MoneyFormatter
 import com.kalam100.app.data.StatsCalculator
 import org.junit.Assert.assertEquals
@@ -722,6 +723,44 @@ class KalamV2Test {
         val badGoalJson = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","accentTheme":"green"},"goals":[{"id":"primary","title":"Kudukka","accentTheme":"neon"}]}"""
         val safeDecoded = AppStateCodec.decodeAny(badGoalJson)
         assertEquals("", safeDecoded.goals.first().accentTheme)
+    }
+
+    @Test
+    fun moneyPlaceMigrationAndPersistence() {
+        // Default / empty / legacy "cash" map to Kudukka
+        assertEquals(HabitCalculator.MoneyPlaceKind.KUDUKKA, HabitCalculator.moneyPlaceKind(""))
+        assertEquals(HabitCalculator.MoneyPlaceKind.KUDUKKA, HabitCalculator.moneyPlaceKind("cash"))
+        assertEquals("Kudukka", HabitCalculator.moneyPlaceDisplayLabel("", "", "Kudukka", "Bank", "Custom"))
+        assertEquals("Kudukka", HabitCalculator.moneyPlaceDisplayLabel("cash", "", "Kudukka", "Bank", "Custom"))
+
+        // Bank maps cleanly
+        assertEquals(HabitCalculator.MoneyPlaceKind.BANK, HabitCalculator.moneyPlaceKind("bank"))
+        assertEquals("Bank", HabitCalculator.moneyPlaceDisplayLabel("bank", "", "Kudukka", "Bank", "Custom"))
+
+        // Legacy "rd" migrates to Custom showing "RD" (plus optional note)
+        assertEquals(HabitCalculator.MoneyPlaceKind.CUSTOM, HabitCalculator.moneyPlaceKind("rd"))
+        assertEquals("RD", HabitCalculator.moneyPlaceDisplayLabel("rd", "", "Kudukka", "Bank", "Custom"))
+        assertEquals("RD • Post office", HabitCalculator.moneyPlaceDisplayLabel("rd", "Post office", "Kudukka", "Bank", "Custom"))
+
+        // Custom name via "other" / "custom"
+        assertEquals(HabitCalculator.MoneyPlaceKind.CUSTOM, HabitCalculator.moneyPlaceKind("other"))
+        assertEquals("Wallet", HabitCalculator.moneyPlaceDisplayLabel("other", "Wallet", "Kudukka", "Bank", "Custom"))
+        assertEquals("W", HabitCalculator.moneyPlaceInitial("Wallet"))
+        assertEquals("R", HabitCalculator.moneyPlaceInitial("rd"))
+
+        // Per-pot independence & JSON backup round-trip
+        val state = AppState(
+            goals = listOf(
+                GoalBoard(id = "g1", title = "Home", potLocationTag = "cash", potLocationNote = ""),
+                GoalBoard(id = "g2", title = "Bike", potLocationTag = "bank", potLocationNote = ""),
+                GoalBoard(id = "g3", title = "Travel", potLocationTag = "other", potLocationNote = "Wallet")
+            )
+        )
+        val decoded = AppStateCodec.decodeAny(AppStateCodec.encodeAppState(state))
+        assertEquals("cash", decoded.goals.first { it.id == "g1" }.potLocationTag)
+        assertEquals("bank", decoded.goals.first { it.id == "g2" }.potLocationTag)
+        assertEquals("other", decoded.goals.first { it.id == "g3" }.potLocationTag)
+        assertEquals("Wallet", decoded.goals.first { it.id == "g3" }.potLocationNote)
     }
 }
 

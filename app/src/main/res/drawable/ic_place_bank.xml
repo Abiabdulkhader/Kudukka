@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimal bank icon -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M11.5,2.3L3.5,6.5C3.2,6.65 3,6.96 3,7.3V8.5C3,8.78 3.22,9 3.5,9h17C20.78,9 21,8.78 21,8.5V7.3c0,-0.34 -0.2,-0.65 -0.5,-0.8L12.5,2.3C12.19,2.14 11.81,2.14 11.5,2.3zM5,11v6h2.5v-6H5zM10.75,11v6h2.5v-6h-2.5zM16.5,11v6H19v-6h-2.5zM3.5,19C3.22,19 3,19.22 3,19.5V20.5C3,20.78 3.22,21 3.5,21h17c0.28,0 0.5,-0.22 0.5,-0.5V19.5c0,-0.28 -0.22,-0.5 -0.5,-0.5h-17z" />
+</vector>

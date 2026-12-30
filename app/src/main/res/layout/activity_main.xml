@@ -502,12 +502,43 @@
                                     android:textStyle="bold" />
                             </LinearLayout>
 
+                            <!-- Per-pot Money-place icon button (no text label; TalkBack announces current place) -->
+                            <FrameLayout
+                                android:id="@+id/btnMoneyPlace"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_gravity="center_vertical"
+                                android:layout_marginStart="6dp"
+                                android:layout_marginEnd="4dp"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                                <ImageView
+                                    android:id="@+id/ivMoneyPlaceIcon"
+                                    android:layout_width="21dp"
+                                    android:layout_height="21dp"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_place_pot" />
+
+                                <TextView
+                                    android:id="@+id/tvMoneyPlaceInitial"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                            </FrameLayout>
+
                             <!-- Living animated savings pot vessel -->
                             <com.kalam100.app.ui.KudukkaPotView
                                 android:id="@+id/kudukkaPot"
                                 android:layout_width="78dp"
                                 android:layout_height="78dp"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="2dp"
                                 android:contentDescription="@string/stats_title" />
                         </LinearLayout>
 

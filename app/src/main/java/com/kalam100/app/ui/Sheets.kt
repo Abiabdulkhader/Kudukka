@@ -17,7 +17,9 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -912,13 +914,6 @@ object Sheets {
             activity.getString(R.string.settings_milestone_notifs_sub),
             s.milestoneNotifEnabled
         ) { checked -> onMilestoneNotifs(checked) })
-        list.addView(settingRow(
-            activity,
-            activity.getString(R.string.settings_pot_location),
-            potLocationLabel(activity, state.activeGoal.potLocationTag)
-        ) {
-            dialog.dismiss(); onPotLocation()
-        })
         list.addView(settingRow(
             activity,
             activity.getString(R.string.support_row_title),
@@ -2242,5 +2237,180 @@ object Sheets {
 
         dialog.setContentView(root)
         dialog.show()
+    }
+
+    /**
+     * Compact popup menu anchored to the money-place icon on the left side of the pot header jar.
+     * Offers Kudukka (clay pot icon), Bank (bank icon), and Custom (edit icon + custom name).
+     */
+    fun showMoneyPlacePopup(
+        activity: AppCompatActivity,
+        anchor: View,
+        goal: GoalBoard,
+        onSelected: (tag: String, note: String, displayLabel: String) -> Unit
+    ) {
+        val currentKind = com.kalam100.app.data.HabitCalculator.moneyPlaceKind(goal.potLocationTag)
+        val currentCustom = com.kalam100.app.data.HabitCalculator.customMoneyPlaceName(goal.potLocationTag, goal.potLocationNote)
+        val pal = KalamColors.current(activity)
+
+        val card = MaterialCardView(activity).apply {
+            radius = dp(activity, 20).toFloat()
+            cardElevation = dp(activity, 8).toFloat()
+            strokeWidth = dp(activity, 1)
+            setCardBackgroundColor(pal.container)
+            strokeColor = pal.outlineVariant
+        }
+
+        val list = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(activity, 6), dp(activity, 6), dp(activity, 6), dp(activity, 6))
+            minimumWidth = dp(activity, 204)
+        }
+
+        lateinit var popup: android.widget.PopupWindow
+
+        fun addOption(iconRes: Int, title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit) {
+            val row = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(activity, 12), dp(activity, 10), dp(activity, 12), dp(activity, 10))
+                isClickable = true
+                isFocusable = true
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = dp(activity, 14).toFloat()
+                    setColor(if (selected) pal.accentContainer else android.graphics.Color.TRANSPARENT)
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(activity, 2) }
+            }
+            row.addView(ImageView(activity).apply {
+                setImageResource(iconRes)
+                imageTintList = android.content.res.ColorStateList.valueOf(
+                    if (selected) pal.accent else pal.onSurfaceVariant
+                )
+                layoutParams = LinearLayout.LayoutParams(dp(activity, 20), dp(activity, 20)).apply {
+                    marginEnd = dp(activity, 12)
+                }
+            })
+            val textCol = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            textCol.addView(TextView(activity).apply {
+                text = title
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+                typeface = Typeface.create(Typeface.DEFAULT, if (selected) Typeface.BOLD else Typeface.NORMAL)
+                setTextColor(if (selected) pal.onAccentContainer else pal.onSurface)
+            })
+            if (!subtitle.isNullOrBlank()) {
+                textCol.addView(TextView(activity).apply {
+                    text = subtitle
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                    setTextColor(if (selected) pal.onAccentContainer else pal.onSurfaceVariant)
+                    maxLines = 1
+                })
+            }
+            row.addView(textCol)
+            if (selected) {
+                row.addView(ImageView(activity).apply {
+                    setImageResource(R.drawable.ic_check)
+                    imageTintList = android.content.res.ColorStateList.valueOf(pal.accent)
+                    layoutParams = LinearLayout.LayoutParams(dp(activity, 18), dp(activity, 18)).apply {
+                        marginStart = dp(activity, 8)
+                    }
+                })
+            }
+            row.setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                popup.dismiss()
+                onClick()
+            }
+            list.addView(row)
+        }
+
+        val kudukkaLabel = activity.getString(R.string.money_place_kudukka)
+        val bankLabel = activity.getString(R.string.money_place_bank)
+        val customLabel = activity.getString(R.string.money_place_custom)
+
+        addOption(
+            iconRes = R.drawable.ic_place_pot,
+            title = kudukkaLabel,
+            subtitle = null,
+            selected = currentKind == com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.KUDUKKA
+        ) {
+            onSelected(com.kalam100.app.data.HabitCalculator.TAG_CASH, "", kudukkaLabel)
+        }
+
+        addOption(
+            iconRes = R.drawable.ic_place_bank,
+            title = bankLabel,
+            subtitle = null,
+            selected = currentKind == com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.BANK
+        ) {
+            onSelected(com.kalam100.app.data.HabitCalculator.TAG_BANK, "", bankLabel)
+        }
+
+        addOption(
+            iconRes = R.drawable.ic_place_edit,
+            title = customLabel,
+            subtitle = currentCustom.takeIf { it.isNotBlank() },
+            selected = currentKind == com.kalam100.app.data.HabitCalculator.MoneyPlaceKind.CUSTOM
+        ) {
+            showCustomMoneyPlaceDialog(activity, currentCustom) { name ->
+                val clean = name.trim()
+                val label = clean.ifBlank { customLabel }
+                onSelected(com.kalam100.app.data.HabitCalculator.TAG_OTHER, clean, label)
+            }
+        }
+
+        card.addView(list)
+        card.measure(
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+
+        popup = android.widget.PopupWindow(
+            card,
+            card.measuredWidth.coerceAtLeast(dp(activity, 204)),
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            true
+        ).apply {
+            isOutsideTouchable = true
+            elevation = dp(activity, 8).toFloat()
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        }
+        val xOff = anchor.width - popup.width
+        popup.showAsDropDown(anchor, xOff, dp(activity, 6))
+    }
+
+    fun showCustomMoneyPlaceDialog(
+        activity: AppCompatActivity,
+        currentName: String,
+        onSaved: (String) -> Unit
+    ) {
+        val wrap = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(activity, 22), dp(activity, 12), dp(activity, 22), dp(activity, 4))
+        }
+        val input = EditText(activity).apply {
+            hint = activity.getString(R.string.money_place_custom_hint)
+            setText(currentName)
+            setSelection(text.length)
+            setSingleLine(true)
+            setTextColor(KalamColors.onSurface(activity))
+            setHintTextColor(KalamColors.onSurfaceVariant(activity))
+        }
+        wrap.addView(input)
+
+        MaterialAlertDialogBuilder(activity, R.style.KalamDialogTheme)
+            .setTitle(R.string.money_place_custom_title)
+            .setView(wrap)
+            .setPositiveButton(R.string.action_save) { _, _ ->
+                onSaved(input.text.toString().trim())
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .show()
     }
 }

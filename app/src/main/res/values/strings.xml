@@ -368,11 +368,18 @@
     <!-- Expressive Home & Per-Pot Theme (v2.6.0) -->
     <string name="home_pots_section">Pots</string>
     <string name="pot_theme_title">Pot theme</string>
-    <string name="pot_theme_subtitle">Changes this pot\'s colors only — ticked boxes stay green</string>
+    <string name="pot_theme_subtitle">Changes this pot\'s colors and ticked boxes only</string>
     <string name="pot_theme_follow_app">Follow app theme</string>
     <string name="pot_theme_follow_app_sub">Uses your global theme from Home</string>
     <string name="a11y_pot_theme">Pot theme</string>
     <string name="msg_pot_theme_changed">%1$s theme set to %2$s</string>
     <string name="home_hero_filled">%1$d%% filled</string>
     <string name="home_hero_empty_cta">Create a pot or restore one below</string>
+    <string name="a11y_money_place">Money place: %1$s</string>
+    <string name="money_place_kudukka">Kudukka</string>
+    <string name="money_place_bank">Bank</string>
+    <string name="money_place_custom">Custom</string>
+    <string name="money_place_custom_title">Custom money place</string>
+    <string name="money_place_custom_hint">e.g. RD, Wallet, Cash box</string>
+    <string name="msg_money_place_updated">Money place: %1$s</string>
 </resources>

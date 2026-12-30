@@ -2146,4 +2146,101 @@ object Sheets {
 
         return gridWrap
     }
+
+    fun showPotThemeSheet(
+        activity: AppCompatActivity,
+        goal: GoalBoard,
+        globalAccent: String,
+        onSelected: (accentId: String, label: String) -> Unit
+    ) {
+        val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
+        val root = sheetContainer(activity)
+        root.addView(sheetHandle(activity))
+        root.addView(sheetTitle(activity, "${goal.title} — ${activity.getString(R.string.pot_theme_title)}"))
+        root.addView(TextView(activity).apply {
+            text = activity.getString(R.string.pot_theme_subtitle)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setTextColor(KalamColors.onSurfaceVariant(activity))
+            setPadding(0, dp(activity, 2), 0, dp(activity, 12))
+        })
+
+        val currentChoice = goal.accentTheme.lowercase()
+        val choices = listOf(
+            Triple("", activity.getString(R.string.pot_theme_follow_app), activity.getString(R.string.pot_theme_follow_app_sub)),
+            Triple(AppSettings.ACCENT_GREEN, activity.getString(R.string.appearance_green), activity.getString(R.string.appearance_green_sub)),
+            Triple(AppSettings.ACCENT_RED, activity.getString(R.string.appearance_red), activity.getString(R.string.appearance_red_sub)),
+            Triple(AppSettings.ACCENT_PURPLE, activity.getString(R.string.appearance_purple), activity.getString(R.string.appearance_purple_sub)),
+            Triple(AppSettings.ACCENT_BURGUNDY, activity.getString(R.string.appearance_burgundy), activity.getString(R.string.appearance_burgundy_sub))
+        )
+
+        choices.forEach { (id, label, sub) ->
+            val selected = if (id.isEmpty()) currentChoice.isEmpty() else currentChoice == id
+            val colorKey = id.ifEmpty { globalAccent }
+            val swatchFill = KalamColors.swatchColor(activity, colorKey)
+            val swatchBg = KalamColors.swatchContainerColor(activity, colorKey)
+
+            val card = makeTonalCard(activity, selected).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(activity, 8) }
+            }
+            val row = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(activity, 14), dp(activity, 11), dp(activity, 14), dp(activity, 11))
+            }
+            val outerSwatch = android.widget.FrameLayout(activity).apply {
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(swatchBg)
+                    setStroke(dp(activity, 2), swatchFill)
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(activity, 34), dp(activity, 34)).apply {
+                    marginEnd = dp(activity, 12)
+                }
+            }
+            outerSwatch.addView(View(activity).apply {
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(swatchFill)
+                }
+                layoutParams = android.widget.FrameLayout.LayoutParams(dp(activity, 18), dp(activity, 18), Gravity.CENTER)
+            })
+            val col = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(TextView(activity).apply {
+                    text = label
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                    typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                    setTextColor(if (selected) KalamColors.onPositiveContainer(activity) else KalamColors.onSurface(activity))
+                })
+                addView(TextView(activity).apply {
+                    text = sub
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                    setTextColor(if (selected) KalamColors.onPositiveContainer(activity) else KalamColors.onSurfaceVariant(activity))
+                })
+            }
+            val check = TextView(activity).apply {
+                text = if (selected) "✓" else ""
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                setTextColor(swatchFill)
+            }
+            row.addView(outerSwatch)
+            row.addView(col)
+            row.addView(check)
+            card.addView(row)
+            card.setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                onSelected(id, label)
+                dialog.dismiss()
+            }
+            root.addView(card)
+        }
+
+        dialog.setContentView(root)
+        dialog.show()
+    }
 }

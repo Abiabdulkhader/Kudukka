@@ -364,4 +364,15 @@
     <string name="app_icon_note">ഹോം സ്ക്രീനിലെ ഐക്കൺ മാറാൻ അല്പം സമയം എടുത്തേക്കാം. ഇത് നിങ്ങളുടെ ഡാറ്റയെയോ വിഡ്ജറ്റുകളെയോ ബാധിക്കില്ല.</string>
     <string name="msg_app_icon_changed">ആപ്പ് ഐക്കൺ %1$s ആയി മാറ്റി</string>
     <string name="a11y_appearance_theme">നിറവും തീമും</string>
+
+    <!-- Expressive Home & Per-Pot Theme (v2.6.0) -->
+    <string name="home_pots_section">കുടുക്കകൾ</string>
+    <string name="pot_theme_title">കുടുക്ക തീം</string>
+    <string name="pot_theme_subtitle">ഈ കുടുക്കയുടെ നിറം മാത്രം മാറും — ടിക്ക് ചെയ്തവ പച്ചയായി തുടരും</string>
+    <string name="pot_theme_follow_app">ആപ്പ് തീം പിന്തുടരുക</string>
+    <string name="pot_theme_follow_app_sub">ഹോമിലെ ആഗോള തീം ഉപയോഗിക്കുന്നു</string>
+    <string name="a11y_pot_theme">കുടുക്ക തീം</string>
+    <string name="msg_pot_theme_changed">%1$s തീം %2$s ആയി മാറ്റി</string>
+    <string name="home_hero_filled">%1$d%% നിറഞ്ഞു</string>
+    <string name="home_hero_empty_cta">പുതിയ കുടുക്ക ഉണ്ടാക്കൂ അല്ലെങ്കിൽ താഴെ നിന്ന് പുനഃസ്ഥാപിക്കൂ</string>
 </resources>

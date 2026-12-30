@@ -1519,7 +1519,14 @@ class MainActivity : AppCompatActivity() {
             },
             onStreakNudge = { enabled -> viewModel.updateStreakNudge(enabled) },
             onMilestoneNotifs = { enabled -> viewModel.updateMilestoneNotif(enabled) },
-            onAboutKudukka = { showWelcomeScreen(isAboutMode = true) }
+            onAboutKudukka = { showWelcomeScreen(isAboutMode = true) },
+            onAppIcon = {
+                val app = viewModel.current()
+                Sheets.showAppIconSheet(this, app.settings.appIcon) { iconId, label ->
+                    viewModel.updateAppIcon(iconId)
+                    showSnack(getString(R.string.msg_app_icon_changed, label))
+                }
+            }
         )
     }
 

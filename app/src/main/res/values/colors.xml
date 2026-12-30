@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback Material 3 Expressive Light Palette (Pixel-style calm stone + WCAG AA positive green) -->
+    <color name="m3_surface">#F5F7F5</color>
+    <color name="m3_surface_container">#FFFFFF</color>
+    <color name="m3_surface_container_low">#EDF0ED</color>
+    <color name="m3_surface_container_high">#E5EAE6</color>
+    <color name="m3_surface_container_highest">#DCE2DD</color>
+    <color name="m3_dock_bg">#F2FFFFFF</color>
+    <color name="m3_dialog_bg">#FFFFFF</color>
+
+    <color name="m3_outline">#B7C2BA</color>
+    <color name="m3_outline_variant">#D4DCD6</color>
+
+    <color name="m3_on_surface">#161D18</color>
+    <color name="m3_on_surface_variant">#4E5B53</color>
+    <color name="m3_on_surface_muted">#67746C</color>
+
+    <!-- Uniform calm neutral unticked box color (13.8:1 contrast) -->
+    <color name="m3_tile_unticked">#E7EBE8</color>
+    <color name="m3_tile_unticked_stroke">#D2DAD4</color>
+    <color name="m3_tile_unticked_text">#18201C</color>
+
+    <!-- Positive green for ticked boxes (5.02:1 contrast with white) -->
+    <color name="m3_positive">#15803D</color>
+    <color name="m3_positive_bright">#16A34A</color>
+    <color name="m3_positive_rim">#4ADE80</color>
+    <color name="m3_on_positive">#FFFFFF</color>
+    <color name="m3_positive_container">#DCFCE7</color>
+    <color name="m3_positive_container_stroke">#86EFAC</color>
+    <color name="m3_on_positive_container">#14532D</color>
+
+    <color name="m3_secondary_container">#E9EEEC</color>
+    <color name="m3_secondary_container_stroke">#D2DAD6</color>
+    <color name="m3_on_secondary_container">#1E2923</color>
+
+    <color name="m3_track_inactive">#D5DDD7</color>
+    <color name="m3_ripple">#2415803D</color>
+    <color name="m3_ripple_neutral">#1A161D18</color>
+    <color name="m3_danger">#DC2626</color>
+    <color name="m3_note_dot">#15803D</color>
+
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_stroke">#D4DCD6</color>
+    <color name="widget_text">#161D18</color>
+    <color name="widget_text_muted">#4E5B53</color>
+    <color name="widget_track">#D5DDD7</color>
+    <color name="widget_progress">#15803D</color>
+
+    <color name="ic_launcher_bg">#15803D</color>
+</resources>

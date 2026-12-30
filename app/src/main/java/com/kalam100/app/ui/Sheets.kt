@@ -732,7 +732,8 @@ object Sheets {
         onQuietHours: (Int, Int) -> Unit = { _, _ -> },
         onStreakNudge: (Boolean) -> Unit = {},
         onMilestoneNotifs: (Boolean) -> Unit = {},
-        onAboutKudukka: () -> Unit = {}
+        onAboutKudukka: () -> Unit = {},
+        onAppIcon: () -> Unit = {}
     ) {
         val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
         val root = sheetContainer(activity)
@@ -757,6 +758,15 @@ object Sheets {
             else -> activity.getString(R.string.language_system)
         }
 
+        val activeIconOpt = com.kalam100.app.data.AppIconCatalog.find(s.appIcon)
+        val activeIconLabel = if (activeIconOpt.number == 0) {
+            activity.getString(R.string.app_icon_default)
+        } else {
+            activity.getString(R.string.app_icon_label, activeIconOpt.number)
+        }
+        list.addView(settingRow(activity, activity.getString(R.string.settings_app_icon), activeIconLabel) {
+            dialog.dismiss(); onAppIcon()
+        })
         list.addView(settingRow(activity, activity.getString(R.string.settings_currency), s.currencyPillText()) {
             dialog.dismiss(); onCurrency()
         })
@@ -1951,6 +1961,155 @@ object Sheets {
             android.view.WindowManager.LayoutParams.MATCH_PARENT,
             android.view.WindowManager.LayoutParams.MATCH_PARENT
         )
+        dialog.show()
+    }
+
+    fun showAppIconSheet(
+        activity: AppCompatActivity,
+        currentIconId: String,
+        onSelected: (iconId: String, label: String) -> Unit
+    ) {
+        val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
+        val root = sheetContainer(activity)
+        root.addView(sheetHandle(activity))
+        root.addView(sheetTitle(activity, activity.getString(R.string.app_icon_title)))
+
+        root.addView(TextView(activity).apply {
+            text = activity.getString(R.string.app_icon_note)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setTextColor(KalamColors.onSurfaceVariant(activity))
+            setPadding(0, dp(activity, 2), 0, dp(activity, 12))
+        })
+
+        val scroll = ScrollView(activity)
+        val gridWrap = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, 0, 0, dp(activity, 8))
+        }
+
+        val options = com.kalam100.app.data.AppIconCatalog.all
+        val selectedId = com.kalam100.app.data.AppIconCatalog.validOrDefault(currentIconId)
+        val columns = 4
+        var row: LinearLayout? = null
+
+        options.forEachIndexed { idx, opt ->
+            if (idx % columns == 0) {
+                row = LinearLayout(activity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        bottomMargin = dp(activity, 10)
+                    }
+                }
+                gridWrap.addView(row)
+            }
+
+            val isSelected = opt.id == selectedId
+            val label = if (opt.number == 0) {
+                activity.getString(R.string.app_icon_default)
+            } else {
+                activity.getString(R.string.app_icon_label, opt.number)
+            }
+
+            val cell = MaterialCardView(activity).apply {
+                radius = dp(activity, 20).toFloat()
+                cardElevation = 0f
+                strokeWidth = dp(activity, if (isSelected) 2 else 1)
+                strokeColor = if (isSelected) KalamColors.tickFill(activity) else KalamColors.outlineVariant(activity)
+                setCardBackgroundColor(
+                    if (isSelected) KalamColors.tickContainer(activity)
+                    else KalamColors.surfaceContainerHigh(activity)
+                )
+                isClickable = true
+                isFocusable = true
+                contentDescription = if (isSelected) {
+                    activity.getString(R.string.app_icon_selected_a11y, label)
+                } else {
+                    label
+                }
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    val gap = dp(activity, 4)
+                    setMargins(gap, 0, gap, 0)
+                }
+                setOnClickListener {
+                    it.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                    dialog.dismiss()
+                    if (!isSelected) onSelected(opt.id, label)
+                }
+            }
+
+            val inner = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(dp(activity, 6), dp(activity, 8), dp(activity, 6), dp(activity, 8))
+            }
+
+            val imgFrame = android.widget.FrameLayout(activity).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(activity, 52), dp(activity, 52))
+            }
+            imgFrame.addView(
+                android.widget.ImageView(activity).apply {
+                    setImageResource(AppIconSwitcher.previewDrawableRes(opt))
+                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                },
+                android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            )
+            if (isSelected) {
+                imgFrame.addView(
+                    TextView(activity).apply {
+                        text = "✓"
+                        gravity = Gravity.CENTER
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                        setTextColor(KalamColors.onTick(activity))
+                        background = android.graphics.drawable.GradientDrawable().apply {
+                            shape = android.graphics.drawable.GradientDrawable.OVAL
+                            setColor(KalamColors.tickFill(activity))
+                        }
+                    },
+                    android.widget.FrameLayout.LayoutParams(dp(activity, 18), dp(activity, 18)).apply {
+                        gravity = Gravity.END or Gravity.BOTTOM
+                    }
+                )
+            }
+            inner.addView(imgFrame)
+
+            inner.addView(TextView(activity).apply {
+                text = label
+                gravity = Gravity.CENTER
+                maxLines = 1
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
+                typeface = Typeface.create(Typeface.DEFAULT, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
+                setTextColor(
+                    if (isSelected) KalamColors.onTickContainer(activity)
+                    else KalamColors.onSurface(activity)
+                )
+                setPadding(0, dp(activity, 4), 0, 0)
+            })
+
+            cell.addView(inner)
+            row?.addView(cell)
+        }
+
+        // Pad last incomplete row so columns stay even
+        val rem = options.size % columns
+        if (rem != 0) {
+            repeat(columns - rem) {
+                row?.addView(View(activity), LinearLayout.LayoutParams(0, 1, 1f).apply {
+                    val gap = dp(activity, 4)
+                    setMargins(gap, 0, gap, 0)
+                })
+            }
+        }
+
+        scroll.addView(gridWrap)
+        root.addView(scroll)
+        dialog.setContentView(root)
         dialog.show()
     }
 }

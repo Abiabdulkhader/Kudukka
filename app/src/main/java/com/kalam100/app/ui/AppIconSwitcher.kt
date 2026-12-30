@@ -53,6 +53,6 @@ object AppIconSwitcher {
         10 -> R.drawable.icon_preview_10
         11 -> R.drawable.icon_preview_11
         12 -> R.drawable.icon_preview_12
-        else -> R.mipmap.ic_launcher
+        else -> R.drawable.icon_preview_9
     }
 }

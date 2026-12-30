@@ -354,4 +354,13 @@
     <string name="a11y_welcome_pot">സേവിംഗ്സ് കുടുക്ക</string>
     <string name="a11y_welcome_lang_en">ഇംഗ്ലീഷിലേക്ക് മാറ്റുക</string>
     <string name="a11y_welcome_lang_ml">മലയാളത്തിലേക്ക് മാറ്റുക</string>
+
+    <!-- App Icon Chooser (v2.5.3) -->
+    <string name="settings_app_icon">ആപ്പ് ഐക്കൺ</string>
+    <string name="app_icon_title">ആപ്പ് ഐക്കൺ തിരഞ്ഞെടുക്കൂ</string>
+    <string name="app_icon_default">സാധാരണ</string>
+    <string name="app_icon_label">ഐക്കൺ %1$d</string>
+    <string name="app_icon_selected_a11y">%1$s, തിരഞ്ഞെടുത്തത്</string>
+    <string name="app_icon_note">ഹോം സ്ക്രീനിലെ ഐക്കൺ മാറാൻ അല്പം സമയം എടുത്തേക്കാം. ഇത് നിങ്ങളുടെ ഡാറ്റയെയോ വിഡ്ജറ്റുകളെയോ ബാധിക്കില്ല.</string>
+    <string name="msg_app_icon_changed">ആപ്പ് ഐക്കൺ %1$s ആയി മാറ്റി</string>
 </resources>

@@ -354,4 +354,13 @@
     <string name="a11y_welcome_pot">Animated Kudukka savings pot</string>
     <string name="a11y_welcome_lang_en">Switch language to English</string>
     <string name="a11y_welcome_lang_ml">Switch language to Malayalam</string>
+
+    <!-- App Icon Chooser (v2.5.3) -->
+    <string name="settings_app_icon">App icon</string>
+    <string name="app_icon_title">Choose app icon</string>
+    <string name="app_icon_default">Default</string>
+    <string name="app_icon_label">Icon %1$d</string>
+    <string name="app_icon_selected_a11y">%1$s, selected</string>
+    <string name="app_icon_note">Your home-screen icon may take a moment to update. Switching never affects your data, widgets, or reminders.</string>
+    <string name="msg_app_icon_changed">App icon set to %1$s — home screen may take a moment to update</string>
 </resources>

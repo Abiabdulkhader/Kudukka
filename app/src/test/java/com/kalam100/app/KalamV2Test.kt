@@ -670,6 +670,23 @@ class KalamV2Test {
         assertEquals(13, aliasBlocks.size)
         val enabledCount = aliasBlocks.count { it.contains("""android:enabled="true"""") }
         assertEquals("Exactly one launcher activity-alias must be enabled by default", 1, enabledCount)
+
+        // Picker grid has 12 unique icons (no duplicate #9): #1-#8, Default (#9), #10-#12
+        assertEquals(12, AppIconCatalog.pickerOptions.size)
+        assertEquals(12, AppIconCatalog.pickerOptions.map { it.id }.toSet().size)
+        assertFalse(AppIconCatalog.pickerOptions.any { it.id == "icon_9" })
+        assertTrue(AppIconCatalog.isSameAsDefault("default"))
+        assertTrue(AppIconCatalog.isSameAsDefault("icon_9"))
+        assertFalse(AppIconCatalog.isSameAsDefault("icon_5"))
+
+        // Default adaptive launcher icon XMLs must point to icon #9
+        val resDir = manifest.parentFile!!.resolve("res/mipmap-anydpi-v26")
+        val icLauncher = resDir.resolve("ic_launcher.xml").readText()
+        val icLauncherRound = resDir.resolve("ic_launcher_round.xml").readText()
+        assertTrue(icLauncher.contains("@color/ic_alt_9_bg"))
+        assertTrue(icLauncher.contains("@mipmap/ic_launcher_alt_9_fg"))
+        assertTrue(icLauncherRound.contains("@color/ic_alt_9_bg"))
+        assertTrue(icLauncherRound.contains("@mipmap/ic_launcher_alt_9_fg"))
     }
 }
 

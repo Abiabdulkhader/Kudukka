@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kudukka</string>
+    <string name="default_title">Kudukka</string>
+    <string name="subtitle_format">%1$s മുതൽ %2$s വരെ • %3$d സേവിംഗ്സ്</string>
+    <string name="subtitle_with_goal_format">%1$s–%2$s • %3$d ലക്ഷ്യം • %4$s</string>
+
+    <!-- Main counters & actions -->
+    <string name="label_saved">സമ്പാദ്യം</string>
+    <string name="label_boxes">കളങ്ങൾ</string>
+    <string name="label_left">ബാക്കി</string>
+    <string name="action_save">സേവ്</string>
+    <string name="action_undo">അൺഡു</string>
+    <string name="action_share">ഷെയർ</string>
+    <string name="action_log">ലോഗ്</string>
+    <string name="action_settings">സെറ്റിംഗ്സ്</string>
+    <string name="action_stats">കണക്കുകൾ</string>
+    <string name="action_goals">ലക്ഷ്യങ്ങൾ</string>
+    <string name="action_close">അടയ്ക്കുക</string>
+    <string name="action_cancel">റദ്ദാക്കുക</string>
+    <string name="action_ok">ശരി</string>
+    <string name="action_apply">നൽകുക</string>
+    <string name="action_reset">റീസെറ്റ്</string>
+    <string name="action_delete">നീക്കുക</string>
+
+    <string name="status_auto_save_on">ഓട്ടോ-സേവ് ഓൺ ആണ്</string>
+    <string name="status_saved_at">സേവ് ചെയ്തു: %1$s</string>
+    <string name="status_ticked">%1$s ടിക്ക് ചെയ്തു • %2$s</string>
+    <string name="status_unticked">%1$s മാറ്റി • %2$s</string>
+    <string name="status_undid">%1$s തിരിച്ചുപിടിച്ചു • %2$s</string>
+    <string name="hint_hold_details">വിവരങ്ങൾക്ക് അമർത്തിപ്പിടിക്കുക</string>
+    <string name="hint_spotlight_on">പൂർത്തിയായ കളങ്ങൾ മാത്രം</string>
+
+    <!-- Snackbar messages -->
+    <string name="msg_saved_summary">സേവ് ചെയ്തു! %1$s (%2$d/%3$d)</string>
+    <string name="msg_save_failed">സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല — വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="msg_nothing_undo">തിരിച്ചുപിടിക്കാൻ ഒന്നുമില്ല</string>
+    <string name="msg_goal_complete">അഭിനന്ദനങ്ങൾ! എല്ലാ %1$d കളങ്ങളും പൂർത്തിയായി — %2$s സമ്പാദിച്ചു!</string>
+    <string name="msg_milestone">മൈൽസ്റ്റോൺ: %1$d/%2$d കളങ്ങൾ പൂർത്തിയായി!</string>
+    <string name="msg_currency_changed">കറൻസി %1$s ആക്കി</string>
+    <string name="msg_board_updated">ലക്ഷ്യം സേവ് ചെയ്തു</string>
+    <string name="msg_board_cleared">എല്ലാ ടിക്കുകളും മാറ്റി</string>
+    <string name="msg_board_empty">ബോർഡ് ഇതിനകം ശൂന്യമാണ്</string>
+    <string name="msg_backup_exported">JSON ബാക്കപ്പ് എക്സ്പോർട്ട് ചെയ്തു</string>
+    <string name="msg_backup_restored">ബാക്കപ്പ് പുനഃസ്ഥാപിച്ചു (%1$d ലക്ഷ്യങ്ങൾ)</string>
+    <string name="msg_backup_failed">ബാക്കപ്പ് പരാജയപ്പെട്ടു: %1$s</string>
+    <string name="msg_image_saved">ചിത്രം Pictures/Kudukka-ൽ സേവ് ചെയ്തു</string>
+    <string name="msg_image_failed">ചിത്രം സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല: %1$s</string>
+    <string name="msg_no_ticks_spotlight">കളങ്ങൾ ഒന്നും ടിക്ക് ചെയ്തിട്ടില്ല</string>
+    <string name="msg_note_saved">%1$s-ന്റെ കുറിപ്പ് സേവ് ചെയ്തു</string>
+    <string name="msg_ticked_saved">%1$s ടിക്ക് ചെയ്ത് സേവ് ചെയ്തു</string>
+    <string name="msg_goal_archived">\"%1$s\" ആർക്കൈവ് ചെയ്തു</string>
+    <string name="msg_goal_unarchived">\"%1$s\" തിരികെയെടുത്തു</string>
+    <string name="msg_goal_created">\"%1$s\" സൃഷ്ടിച്ചു</string>
+    <string name="msg_goal_deleted">\"%1$s\" നീക്കം ചെയ്തു</string>
+    <string name="msg_reminder_enabled">ദിവസേന ഓർമ്മപ്പെടുത്തൽ: %1$s</string>
+    <string name="msg_reminder_disabled">ദിവസേന ഓർമ്മപ്പെടുത്തൽ നിർത്തി</string>
+    <string name="msg_reminder_permission_needed">ഓർമ്മപ്പെടുത്തലുകൾക്ക് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്</string>
+
+    <!-- Cell details & confirm untick -->
+    <string name="cell_status_ticked">കളം #%1$d • ടിക്ക് ചെയ്തു\nസേവ് ചെയ്തത്: %2$s</string>
+    <string name="cell_status_pending">കളം #%1$d • ടിക്ക് ചെയ്തിട്ടില്ല</string>
+    <string name="cell_note_hint">കുറിപ്പ് (ഓപ്ഷണൽ)</string>
+    <string name="cell_btn_save_note">കുറിപ്പ് സേവ്</string>
+    <string name="cell_btn_tick_save">ടിക്ക് &amp; സേവ്</string>
+    <string name="cell_btn_untick">ടിക്ക് മാറ്റുക</string>
+    <string name="confirm_untick_title">%1$s മാറ്റണോ?</string>
+    <string name="confirm_untick_message">കളം #%1$d സമ്പാദ്യത്തിൽ നിന്ന് ഒഴിവാക്കും. എപ്പോൾ വേണമെങ്കിലും അൺഡു ചെയ്യാം.</string>
+    <string name="a11y_box_ticked">%1$s, ടിക്ക് ചെയ്തു</string>
+    <string name="a11y_box_not_ticked">%1$s, ടിക്ക് ചെയ്തിട്ടില്ല</string>
+    <string name="a11y_grid_description">സേവിംഗ്സ് ചലഞ്ച് ബോർഡ്</string>
+
+    <!-- Currency selector -->
+    <string name="currency_title">കറൻസി</string>
+    <string name="currency_subtitle">ചിഹ്നവും ഫോർമാറ്റിംഗും മാത്രം മാറും — നിങ്ങളുടെ കണക്കുകൾ മാറില്ല</string>
+    <string name="currency_example">ലക്ഷ്യം: %1$s</string>
+    <string name="currency_custom_hint">മറ്റൊരു ചിഹ്നം (ഉദാ: CHF)</string>
+    <string name="currency_custom_error">ചിഹ്നം നൽകുക</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_title">തീം</string>
+    <string name="theme_system">സിസ്റ്റം (ഫോൺ പോലെ)</string>
+    <string name="theme_light">ലൈറ്റ്</string>
+    <string name="theme_dark">ഡാർക്ക്</string>
+
+    <string name="action_appearance">നിറം</string>
+    <string name="appearance_subtitle">ആപ്പിന്റെ മുഴുവൻ നിറവും മാറ്റാം</string>
+    <string name="appearance_mode_label">ലൈറ്റ് / ഡാർക്ക്</string>
+    <string name="appearance_color_label">നിറം തിരഞ്ഞെടുക്കൂ</string>
+    <string name="appearance_green">പച്ച (Green)</string>
+    <string name="appearance_green_sub">ശാന്തമായ പച്ച</string>
+    <string name="appearance_red">ചുവപ്പ് (Red)</string>
+    <string name="appearance_red_sub">കടും ചുവപ്പ്</string>
+    <string name="appearance_purple">പർപ്പിൾ (Purple)</string>
+    <string name="appearance_purple_sub">വയലറ്റ് ടോൺ</string>
+    <string name="appearance_burgundy">ബർഗണ്ടി (Burgundy)</string>
+    <string name="appearance_burgundy_sub">വൈൻ നിറം</string>
+    <string name="msg_appearance_changed">നിറം %1$s ആക്കി</string>
+
+    <string name="language_title">ഭാഷ</string>
+    <string name="language_system">ഫോൺ ഭാഷ</string>
+    <string name="language_en">English</string>
+    <string name="language_ml">മലയാളം</string>
+
+    <!-- Settings sheet -->
+    <string name="settings_title">സെറ്റിംഗ്സ്</string>
+    <string name="settings_currency">കറൻസി</string>
+    <string name="settings_theme">തീം</string>
+    <string name="settings_language">ഭാഷ</string>
+    <string name="settings_confirm_untick">ടിക്ക് മാറ്റുന്നതിന് മുമ്പ് ചോദിക്കുക</string>
+    <string name="settings_confirm_untick_sub">അബദ്ധത്തിൽ മാറ്റുന്നത് തടയാം</string>
+    <string name="settings_reminder">ദിവസേന ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="settings_reminder_off">ഓഫ്</string>
+    <string name="settings_reminder_at">ദിവസേന %1$s-ന്</string>
+    <string name="settings_edit_goal">നിലവിലെ ലക്ഷ്യം മാറ്റുക</string>
+    <string name="settings_export_json">ബാക്കപ്പ് എക്സ്പോർട്ട് (JSON)</string>
+    <string name="settings_share_json">ബാക്കപ്പ് ഷെയർ (JSON)</string>
+    <string name="settings_import_json">ബാക്കപ്പ് ഇംപോർട്ട് (JSON)</string>
+    <string name="settings_save_gallery">ബോർഡ് ചിത്രം ഗാലറിയിൽ സേവ്</string>
+    <string name="settings_reset_goal">നിലവിലെ ടിക്കുകൾ റീസെറ്റ്</string>
+    <string name="settings_backup_note">Android Auto Backup ഓൺ ആണ്. JSON ഫയൽ അധിക സുരക്ഷയ്ക്കാണ്.</string>
+
+    <!-- Stats sheet -->
+    <string name="stats_title">പുരോഗതി കണക്കുകൾ</string>
+    <string name="stats_current_streak">നിലവിലെ സ്ട്രീക്ക്</string>
+    <string name="stats_best_streak">മികച്ച സ്ട്രീക്ക്</string>
+    <string name="stats_avg_week">ശരാശരി / ആഴ്ച</string>
+    <string name="stats_projected_finish">പൂർത്തിയാകാൻ സാധ്യത</string>
+    <string name="stats_days_format">%1$d ദിവസം</string>
+    <string name="stats_day_singular">1 ദിവസം</string>
+    <string name="stats_complete">പൂർത്തിയായി!</string>
+    <string name="stats_not_started">കണക്കാക്കാൻ ഒരു കളം ടിക്ക് ചെയ്യൂ</string>
+    <string name="stats_completed_boxes">%2$d-ൽ %1$d കളങ്ങൾ പൂർത്തിയാക്കി (%3$s)</string>
+
+    <!-- Goals manager -->
+    <string name="goals_title">സേവിംഗ്സ് ലക്ഷ്യങ്ങൾ</string>
+    <string name="goals_new">+ പുതിയ ലക്ഷ്യം</string>
+    <string name="goals_active_section">സജീവം</string>
+    <string name="goals_archived_section">ആർക്കൈവ് ചെയ്തവ</string>
+    <string name="goals_archive">ആർക്കൈവ്</string>
+    <string name="goals_unarchive">തിരികെയെടുക്കൂ</string>
+    <string name="goals_edit">മാറ്റുക</string>
+    <string name="goals_meta_format">%2$s-ൽ %1$s • %3$d/%4$d കളങ്ങൾ</string>
+    <string name="goals_delete_title">\"%1$s\" നീക്കം ചെയ്യണോ?</string>
+    <string name="goals_delete_message">ഈ ലക്ഷ്യവും ഇതിലെ എല്ലാ വിവരങ്ങളും നീക്കം ചെയ്യപ്പെടും.</string>
+
+    <!-- Create / Edit goal dialog -->
+    <string name="goal_dialog_create">പുതിയ ലക്ഷ്യം</string>
+    <string name="goal_dialog_edit">ലക്ഷ്യം മാറ്റുക</string>
+    <string name="goal_field_name">ലക്ഷ്യത്തിന്റെ പേര്</string>
+    <string name="goal_field_target">എത്ര തുക സമ്പാദിക്കണം? (ലക്ഷ്യം)</string>
+    <string name="goal_field_columns">കളങ്ങളുടെ എണ്ണം</string>
+    <string name="goal_field_start">ആദ്യ കളം</string>
+    <string name="goal_field_step">വർദ്ധനവ് (+)</string>
+    <string name="goal_field_count">കളങ്ങൾ</string>
+    <string name="goal_field_year">ലക്ഷ്യ വർഷം</string>
+    <string name="goal_preview_format">%1$d കളങ്ങൾ: %2$s–%3$s • ആകെ: %4$s</string>
+    <string name="goal_preset_classic">20→2000</string>
+    <string name="goal_preset_lakh">കൃത്യം 1L (10→1990)</string>
+    <string name="goal_adjust_pill">ലക്ഷ്യം: %1$s</string>
+    <string name="goal_adjust_title">തുകയും കളങ്ങളുടെ എണ്ണവും</string>
+    <string name="goal_adjust_subtitle">നിങ്ങൾ നൽകുന്ന തുക കൃത്യമായി ലഭിക്കുന്ന വിധം കളങ്ങൾ തനിയെ ക്രമീകരിക്കപ്പെടും.</string>
+    <string name="goal_columns_format">%1$d കളം</string>
+    <string name="goal_updated_exact">%1$d കളങ്ങൾ ആകെ %2$s ആയി ഉറപ്പിച്ചു</string>
+    <string name="goal_target_error">ശരിയായ തുക നൽകുക</string>
+    <string name="goal_warning_trim_ticks">ശ്രദ്ധിക്കുക: %1$d-ൽ നിന്ന് %2$d ആക്കുമ്പോൾ #%2$d-ന് ശേഷമുള്ള ടിക്കുകൾ മാറും.</string>
+    <string name="action_commit">ഉറപ്പിക്കുക</string>
+    <string name="action_back_goals">ലക്ഷ്യങ്ങളിലേക്ക്</string>
+    <string name="select_goal_title">നിങ്ങളുടെ ലക്ഷ്യം തിരഞ്ഞെടുക്കൂ</string>
+    <string name="select_goal_subtitle">ഒരു സേവിംഗ്സ് ലക്ഷ്യം തുറക്കൂ അല്ലെങ്കിൽ പുതിയത് ഉണ്ടാക്കൂ</string>
+    <string name="select_goal_total_label">എല്ലാ ലക്ഷ്യങ്ങളിലെയും ആകെ സമ്പാദ്യം</string>
+    <string name="select_goal_active_count">%1$d സജീവ ലക്ഷ്യങ്ങൾ</string>
+    <string name="select_goal_active_singular">1 സജീവ ലക്ഷ്യം</string>
+    <string name="select_goal_new">പുതിയ ലക്ഷ്യം</string>
+    <string name="goal_name_hint">ഉദാ: Bike, Car, Travel</string>
+    <string name="goal_suggest_bike">Bike</string>
+    <string name="goal_suggest_car">Car</string>
+    <string name="goal_suggest_travel">Travel</string>
+    <string name="goal_suggest_home">Home</string>
+    <string name="goal_suggest_phone">Phone</string>
+    <string name="goal_suggest_emergency">Emergency</string>
+
+    <!-- Ticked Log sheet -->
+    <string name="log_title">ലോഗ് (%1$d/%2$d)</string>
+    <string name="log_search_hint">തുക, കളം #, കുറിപ്പ് തിരയുക…</string>
+    <string name="log_filter_all">എല്ലാം</string>
+    <string name="log_filter_notes">കുറിപ്പുള്ളവ</string>
+    <string name="log_filter_week">7 ദിവസത്തിനുള്ളിൽ</string>
+    <string name="log_sort_newest">പുതിയത്</string>
+    <string name="log_sort_highest">വലിയ തുക</string>
+    <string name="log_sort_box">കളം #</string>
+    <string name="log_empty">ഇതുവരെ കളങ്ങൾ ഒന്നും ടിക്ക് ചെയ്തിട്ടില്ല.</string>
+    <string name="log_no_matches">തിരച്ചിലിൽ ഫലമില്ല.</string>
+    <string name="log_box_meta">കളം #%1$d • %2$s</string>
+
+    <!-- Share / Export -->
+    <string name="export_title">ഷെയർ / എക്സ്പോർട്ട്</string>
+    <string name="export_share_image">ബോർഡ് ചിത്രം ഷെയർ ചെയ്യുക</string>
+    <string name="export_save_gallery">ഗാലറിയിൽ സേവ് ചെയ്യുക</string>
+    <string name="export_share_summary">സംഗ്രഹം ഷെയർ ചെയ്യുക</string>
+    <string name="export_summary_text">%1$s: സമ്പാദിച്ചത് %2$s / %3$s (%4$d/%5$d കളങ്ങൾ, %6$s)</string>
+    <string name="export_footer_format">%1$s പൂർത്തിയായി • %2$s</string>
+
+    <!-- Reset confirm -->
+    <string name="reset_title">എല്ലാ ടിക്കുകളും റീസെറ്റ് ചെയ്യണോ?</string>
+    <string name="reset_message">\"%3$s\"-ലെ %1$d കളങ്ങൾ (%2$s) മായ്ക്കപ്പെടും.</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">ദിവസേന ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="reminder_channel_desc">കുടുക്ക ടിക്ക് ചെയ്യാനുള്ള ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="reminder_title">%1$s — സമ്പാദ്യ സമയം</string>
+    <string name="reminder_body">ഇതുവരെ %1$s (%2$d/%3$d കളങ്ങൾ). ഇന്നത്തെ കളം ടിക്ക് ചെയ്യൂ!</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Kudukka പുരോഗതി</string>
+    <string name="widget_description">സമ്പാദ്യം, ടിക്ക് ചെയ്ത കളങ്ങൾ, പുരോഗതി എന്നിവ കാണിക്കുന്നു</string>
+    <string name="widget_boxes_format">%1$d/%2$d കളങ്ങൾ</string>
+    <string name="widget_pair_format">അടുത്ത ജോഡി: %1$s</string>
+    <string name="widget_complete">ലക്ഷ്യം പൂർത്തിയായി</string>
+
+    <!-- Pair-ticking (v2.4.0) -->
+    <string name="pair_card_title">ഈ ആഴ്ചയിലെ ജോഡി</string>
+    <string name="pair_single_title">അവസാന കളം</string>
+    <string name="pair_week_progress">ജോഡി %1$d / %2$d</string>
+    <string name="pair_steady_label">സ്ഥിരമായ ആഴ്ച സമ്പാദ്യം</string>
+    <string name="pair_tick_both">രണ്ടും ടിക്ക് ചെയ്യൂ</string>
+    <string name="pair_tick_last">ടിക്ക് ചെയ്യൂ</string>
+    <string name="pair_complete_title">കുടുക്ക നിറഞ്ഞു!</string>
+    <string name="pair_complete_sub">എല്ലാ %1$d കളങ്ങളും പൂർത്തിയായി • %2$s</string>
+    <string name="status_ticked_pair">ജോഡി %1$s + %2$s ടിക്ക് ചെയ്തു • %3$s</string>
+    <string name="status_undid_pair">ജോഡി തിരിച്ചുപിടിച്ചു (%1$s) • %2$s</string>
+    <string name="a11y_box_pair_suggested">%1$s, ടിക്ക് ചെയ്തിട്ടില്ല, ഈ ആഴ്ചയിലെ ജോഡി</string>
+    <string name="a11y_pot_description">സേവിംഗ്സ് കുടുക്ക %1$d ശതമാനം നിറഞ്ഞു</string>
+    <string name="a11y_pair_card">ഈ ആഴ്ചയിലെ ജോഡി: %1$s ഉം %2$s ഉം ചേർന്ന് %3$s. ജോഡി %4$d / %5$d.</string>
+    <string name="stats_streak_short">%1$d ദിവസം സ്ട്രീക്ക്</string>
+    <string name="stats_best_short">മികച്ചത് %1$d</string>
+    <string name="stats_avg_short">%1$s/ആഴ്ച</string>
+    <string name="stats_eta_short">ലക്ഷ്യം %1$s</string>
+    <string name="stats_strip_start">ഇന്ന് സ്ട്രീക്ക് തുടങ്ങൂ</string>
+
+    <!-- Goal completion celebration + developer support (v2.4.1) -->
+    <string name="complete_title">അഭിനന്ദനങ്ങൾ! 🎉</string>
+    <string name="complete_subtitle">\"%1$s\" 100%% നിറഞ്ഞു.</string>
+    <string name="complete_stat_saved">ആകെ സമ്പാദ്യം</string>
+    <string name="complete_stat_boxes">പൂർത്തിയാക്കിയ കളങ്ങൾ</string>
+    <string name="complete_stat_days">എടുത്ത ദിവസങ്ങൾ</string>
+    <string name="complete_stat_streak">മികച്ച സ്ട്രീക്ക്</string>
+    <string name="complete_days_value">%1$d ദിവസം</string>
+    <string name="complete_day_one">1 ദിവസം</string>
+    <string name="complete_share_achievement">നേട്ടം ഷെയർ ചെയ്യൂ</string>
+    <string name="complete_start_new_goal">പുതിയ ലക്ഷ്യം തുടങ്ങൂ</string>
+    <string name="complete_close">അടയ്ക്കുക</string>
+    <string name="a11y_complete_announce">അഭിനന്ദനങ്ങൾ! %1$s ലക്ഷ്യം പൂർത്തിയായി. %3$d കളങ്ങളിലൂടെ %2$s സമ്പാദിച്ചു.</string>
+    <string name="a11y_complete_pot">നിറഞ്ഞ സേവിംഗ്സ് കുടുക്ക, 100 ശതമാനം</string>
+
+    <string name="support_row_title">ഡെവലപ്പറെ പിന്തുണയ്ക്കൂ</string>
+    <string name="support_row_sub">ഐച്ഛികം • UPI വഴി ₹100</string>
+    <string name="support_card_title">നിങ്ങളുടെ ₹100 കൊണ്ട് ഡെവലപ്പറെ സഹായിക്കൂ</string>
+    <string name="support_card_body">കുടുക്ക നിങ്ങളെ സമ്പാദിക്കാൻ സഹായിച്ചുവെങ്കിൽ, UPI വഴി ₹100 നൽകി ഡെവലപ്പറെ പിന്തുണയ്ക്കാം.</string>
+    <string name="support_upi_label">UPI ഐഡി</string>
+    <string name="support_copy">കോപ്പി</string>
+    <string name="support_pay_upi">UPI വഴി ₹100 നൽകൂ</string>
+    <string name="support_copied">UPI ഐഡി കോപ്പി ചെയ്തു: %1$s</string>
+    <string name="support_no_upi_app">UPI ആപ്പ് കണ്ടെത്തിയില്ല. ഐഡി കോപ്പി ചെയ്തു: %1$s</string>
+    <string name="support_optional_note">പൂർണ്ണമായും ഐച്ഛികം — കുടുക്കയോടൊപ്പം സമ്പാദിച്ചതിന് നന്ദി.</string>
+    <string name="a11y_support_copy">UPI ഐഡി %1$s കോപ്പി ചെയ്യുക</string>
+    <string name="a11y_support_pay">%1$s-ലേക്ക് UPI വഴി 100 രൂപ നൽകുക</string>
+
+    <!-- Habit bundle (v2.5.0) -->
+    <string name="day_mon">തിങ്കളാഴ്ച</string>
+    <string name="day_tue">ചൊവ്വാഴ്ച</string>
+    <string name="day_wed">ബുധനാഴ്ച</string>
+    <string name="day_thu">വ്യാഴാഴ്ച</string>
+    <string name="day_fri">വെള്ളിയാഴ്ച</string>
+    <string name="day_sat">ശനിയാഴ്ച</string>
+    <string name="day_sun">ഞായറാഴ്ച</string>
+    <string name="settings_saving_day">ആഴ്ചയിലെ സമ്പാദ്യ ദിവസം</string>
+    <string name="settings_saving_day_title">സമ്പാദ്യ ദിവസം തിരഞ്ഞെടുക്കൂ</string>
+    <string name="pair_card_day_title">ഈ %1$s-യിലെ ജോഡി</string>
+    <string name="pair_card_next_title">അടുത്ത ജോഡി</string>
+    <string name="stats_week_streak">%1$d ആഴ്ച</string>
+    <string name="stats_best_week_streak">മികച്ചത് %1$d ആഴ്ച</string>
+    <string name="reminder_weekly_body">നിങ്ങളുടെ %1$s ജോഡി തയ്യാർ. ഇതുവരെ %2$s.</string>
+
+    <string name="catchup_behind_one">1 ജോഡി പിന്നിലാണ് — ഈ ആഴ്ച 2 ജോഡി ടിക്ക് ചെയ്യാം</string>
+    <string name="catchup_behind_many">%1$d ജോഡി പിന്നിലാണ് — ഈ ആഴ്ച 2 ജോഡി ടിക്ക് ചെയ്യാം</string>
+    <string name="catchup_tick_two">2 ജോഡി ടിക്ക് ചെയ്യൂ</string>
+    <string name="catchup_ahead_one">1 ജോഡി മുന്നിലാണ് 🎉</string>
+    <string name="catchup_ahead_many">%1$d ജോഡി മുന്നിലാണ് 🎉</string>
+    <string name="status_ticked_catchup">2 ജോഡി ടിക്ക് ചെയ്തു • %1$s</string>
+
+    <string name="forecast_title">പൂർത്തിയാക്കൽ പ്രവചനം</string>
+    <string name="forecast_plan_date">പദ്ധതി പ്രകാരം: %1$s</string>
+    <string name="forecast_projected">ഇപ്പോഴത്തെ വേഗത്തിൽ: %1$s</string>
+    <string name="forecast_plus_one">+1 ജോഡി/ആഴ്ച → %1$s</string>
+    <string name="forecast_minus_one">−1 ജോഡി/ആഴ്ച → %1$s</string>
+    <string name="forecast_pace_short">ലക്ഷ്യം %1$s</string>
+    <string name="forecast_pace_detail">ആഴ്ചയിൽ %.1f ജോഡി</string>
+
+    <string name="pot_where_title">ഈ പണം എവിടെയാണ്?</string>
+    <string name="pot_tag_bank">ബാങ്ക് അക്കൗണ്ട്</string>
+    <string name="pot_tag_cash">ക്യാഷ് കുടുക്ക</string>
+    <string name="pot_tag_rd">RD</string>
+    <string name="pot_tag_other">മറ്റുള്ളവ</string>
+    <string name="pot_tag_none">സെറ്റ് ചെയ്തിട്ടില്ല</string>
+    <string name="pot_note_hint">കുറിപ്പ് (അക്കൗണ്ട് നമ്പർ വേണ്ട)</string>
+    <string name="pot_check_title">മാസ കുടുക്ക പരിശോധന</string>
+    <string name="pot_check_message">നിങ്ങളുടെ കുടുക്കയിൽ %1$s ഉണ്ടോ?</string>
+    <string name="pot_check_matches">ശരിയാണ്</string>
+    <string name="pot_check_adjust">കുറിപ്പ് മാറ്റൂ</string>
+    <string name="pot_check_saved">പരിശോധന സേവ് ചെയ്തു</string>
+    <string name="pot_check_later">പിന്നീട്</string>
+    <string name="pot_last_checked">പരിശോധിച്ചത് %1$s</string>
+    <string name="settings_pot_location">പണം സൂക്ഷിക്കുന്ന ഇടം</string>
+
+    <string name="widget_boxes_day_format">%1$d/%2$d കളങ്ങൾ • %3$s</string>
+    <string name="widget_pair_ticked">ജോഡി ടിക്ക് ചെയ്തു ✓</string>
+
+    <!-- Rich local notifications (v2.5.1) -->
+    <string name="notif_action_snooze">പിന്നീട്</string>
+    <string name="notif_action_open">തുറക്കുക</string>
+    <string name="notif_action_dismiss">മാറ്റുക</string>
+    <string name="notif_catchup_title">%1$s • %2$d ജോഡി ബാക്കി</string>
+    <string name="notif_streak_nudge_body">നിങ്ങളുടെ %1$d-ആഴ്ച സ്ട്രീക്ക് നാളെ അവസാനിക്കും — ഈ ആഴ്ചയിലെ ജോഡി ടിക്ക് ചെയ്യൂ?</string>
+    <string name="notif_saved_confirm">%1$s സേവ് ചെയ്തു 🎉 സ്ട്രീക്ക്: %2$d ആഴ്ച</string>
+    <string name="notif_milestone_title">%1$s %2$d%% പൂർത്തിയായി! 🎉</string>
+    <string name="notif_milestone_body">സമ്പാദ്യം %1$s (%2$d/%3$d കളങ്ങൾ). കാണാനോ ഷെയർ ചെയ്യാനോ ടാപ്പ് ചെയ്യൂ!</string>
+    <string name="settings_goal_notifs">ഈ ലക്ഷ്യത്തിനുള്ള അറിയിപ്പുകൾ</string>
+    <string name="settings_goal_notifs_sub">സമ്പാദ്യ ദിവസ ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="settings_snooze_time">സ്നൂസ് സമയം</string>
+    <string name="settings_quiet_hours">നിശ്ശബ്ദ സമയം</string>
+    <string name="settings_quiet_hours_range">%1$02d:00 – %2$02d:00</string>
+    <string name="settings_quiet_start_title">നിശ്ശബ്ദ സമയം തുടക്കം</string>
+    <string name="settings_quiet_end_title">നിശ്ശബ്ദ സമയം അവസാനം</string>
+    <string name="settings_streak_nudge">സ്ട്രീക്ക് ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="settings_streak_nudge_sub">2+ ആഴ്ച സ്ട്രീക്കിന് മുൻദിവസം ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="settings_milestone_notifs">നാഴികക്കല്ല് അറിയിപ്പുകൾ</string>
+    <string name="settings_milestone_notifs_sub">25%%, 50%%, 75%%, 100%% ആഘോഷം</string>
+
+    <!-- Welcome & About Kudukka — 100% Offline Promise (v2.5.2) -->
+    <string name="welcome_title">കുടുക്ക</string>
+    <string name="welcome_title_ml">Kudukka</string>
+    <string name="welcome_promise">എല്ലാ ആഴ്ചയും അല്പം സമ്പാദിക്കൂ. നിങ്ങളുടെ കുടുക്ക നിറയ്ക്കൂ.</string>
+    <string name="welcome_offline_title">100%% ഓഫ്‌ലൈൻ — ഇന്റർനെറ്റ് ആവശ്യമില്ല.</string>
+    <string name="welcome_offline_sub">അക്കൗണ്ട് വേണ്ട. നിങ്ങളുടെ വിവരങ്ങൾ ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കുന്നു.</string>
+    <string name="welcome_point_1">ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കുന്നു</string>
+    <string name="welcome_point_2">സൈൻ-അപ്പില്ല, ട്രാക്കിംഗില്ല</string>
+    <string name="welcome_point_3">നിങ്ങളുടെ ഡാറ്റ ഈ ഫോൺ വിട്ടു പോകില്ല</string>
+    <string name="welcome_exception_note">Pay via UPI അല്ലെങ്കിൽ Share ടാപ്പ് ചെയ്യുമ്പോൾ മാത്രമേ മറ്റൊരു ആപ്പ് തുറക്കൂ — Kudukka ഒരിക്കലും ഇന്റർനെറ്റിലേക്ക് കണക്ട് ചെയ്യില്ല.</string>
+    <string name="welcome_start_btn">നിറയ്ക്കാൻ തുടങ്ങൂ</string>
+    <string name="welcome_version">പതിപ്പ് %1$s (%2$d)</string>
+    <string name="settings_about_title">Kudukka-നെ കുറിച്ച്</string>
+    <string name="settings_about_sub">100%% ഓഫ്‌ലൈൻ ഉറപ്പും പതിപ്പും</string>
+    <string name="a11y_welcome_pot">സേവിംഗ്സ് കുടുക്ക</string>
+    <string name="a11y_welcome_lang_en">ഇംഗ്ലീഷിലേക്ക് മാറ്റുക</string>
+    <string name="a11y_welcome_lang_ml">മലയാളത്തിലേക്ക് മാറ്റുക</string>
+</resources>

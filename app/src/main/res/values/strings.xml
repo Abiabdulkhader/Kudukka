@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kudukka</string>
+    <string name="default_title">Kudukka</string>
+    <string name="subtitle_format">%1$s to %2$s • %3$d savings</string>
+    <string name="subtitle_with_goal_format">%1$s–%2$s • %3$d goal • %4$s</string>
+
+    <!-- Main counters & actions -->
+    <string name="label_saved">SAVED</string>
+    <string name="label_boxes">BOXES</string>
+    <string name="label_left">LEFT</string>
+    <string name="action_save">Save</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_share">Share</string>
+    <string name="action_log">Ticked Log</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_stats">Stats</string>
+    <string name="action_goals">Goals</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="status_auto_save_on">Auto-save on</string>
+    <string name="status_saved_at">Saved at %1$s</string>
+    <string name="status_ticked">Ticked %1$s • Saved %2$s</string>
+    <string name="status_unticked">Unticked %1$s • Saved %2$s</string>
+    <string name="status_undid">Undid %1$s • Saved %2$s</string>
+    <string name="hint_hold_details">Hold any box for details</string>
+    <string name="hint_spotlight_on">Showing ticked boxes</string>
+
+    <!-- Snackbar messages -->
+    <string name="msg_saved_summary">Saved! %1$s (%2$d/%3$d)</string>
+    <string name="msg_save_failed">Save failed — please try again</string>
+    <string name="msg_nothing_undo">Nothing to undo</string>
+    <string name="msg_goal_complete">Goal complete! All %1$d boxes done — %2$s saved!</string>
+    <string name="msg_milestone">Milestone reached: %1$d/%2$d boxes ticked!</string>
+    <string name="msg_currency_changed">Currency set to %1$s</string>
+    <string name="msg_board_updated">Goal saved</string>
+    <string name="msg_board_cleared">All ticked boxes cleared</string>
+    <string name="msg_board_empty">Board is already empty</string>
+    <string name="msg_backup_exported">Backup JSON exported</string>
+    <string name="msg_backup_restored">Backup restored (%1$d goals)</string>
+    <string name="msg_backup_failed">Could not process backup: %1$s</string>
+    <string name="msg_image_saved">Saved image to Pictures/Kudukka</string>
+    <string name="msg_image_failed">Could not save image: %1$s</string>
+    <string name="msg_no_ticks_spotlight">No boxes ticked yet — tap any box to tick it</string>
+    <string name="msg_note_saved">Note saved for %1$s</string>
+    <string name="msg_ticked_saved">Ticked &amp; saved %1$s</string>
+    <string name="msg_goal_archived">Archived \"%1$s\"</string>
+    <string name="msg_goal_unarchived">Restored \"%1$s\"</string>
+    <string name="msg_goal_created">Created \"%1$s\"</string>
+    <string name="msg_goal_deleted">Deleted \"%1$s\"</string>
+    <string name="msg_reminder_enabled">Daily reminder set for %1$s</string>
+    <string name="msg_reminder_disabled">Daily reminder turned off</string>
+    <string name="msg_reminder_permission_needed">Notification permission is needed for daily reminders</string>
+
+    <!-- Cell details & confirm untick -->
+    <string name="cell_status_ticked">Box #%1$d • Ticked\nSaved on: %2$s</string>
+    <string name="cell_status_pending">Box #%1$d • Not ticked</string>
+    <string name="cell_note_hint">Optional note (e.g. cash jar, week 4)</string>
+    <string name="cell_btn_save_note">Save Note</string>
+    <string name="cell_btn_tick_save">Tick &amp; Save</string>
+    <string name="cell_btn_untick">Untick</string>
+    <string name="confirm_untick_title">Untick %1$s?</string>
+    <string name="confirm_untick_message">This will remove box #%1$d from your saved total. You can undo it anytime.</string>
+    <string name="a11y_box_ticked">%1$s, ticked</string>
+    <string name="a11y_box_not_ticked">%1$s, not ticked</string>
+    <string name="a11y_grid_description">Savings challenge grid</string>
+
+    <!-- Currency selector -->
+    <string name="currency_title">Currency</string>
+    <string name="currency_subtitle">Changes symbol &amp; formatting only — your progress stays untouched</string>
+    <string name="currency_example">Goal preview: %1$s</string>
+    <string name="currency_custom_hint">Custom symbol (e.g. CHF)</string>
+    <string name="currency_custom_error">Enter a symbol</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_title">Appearance</string>
+    <string name="theme_system">System (follow device)</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="action_appearance">Appearance</string>
+    <string name="appearance_subtitle">Choose a color theme for the entire app</string>
+    <string name="appearance_mode_label">Brightness</string>
+    <string name="appearance_color_label">Color theme</string>
+    <string name="appearance_green">Green</string>
+    <string name="appearance_green_sub">Emerald calm</string>
+    <string name="appearance_red">Red</string>
+    <string name="appearance_red_sub">Crimson bold</string>
+    <string name="appearance_purple">Purple</string>
+    <string name="appearance_purple_sub">Royal violet</string>
+    <string name="appearance_burgundy">Burgundy</string>
+    <string name="appearance_burgundy_sub">Deep wine</string>
+    <string name="msg_appearance_changed">Appearance set to %1$s</string>
+
+    <string name="language_title">Language</string>
+    <string name="language_system">Device default</string>
+    <string name="language_en">English</string>
+    <string name="language_ml">മലയാളം (Malayalam)</string>
+
+    <!-- Settings sheet -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_currency">Currency</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_confirm_untick">Confirm before unticking</string>
+    <string name="settings_confirm_untick_sub">Prevents accidental removals</string>
+    <string name="settings_reminder">Daily reminder</string>
+    <string name="settings_reminder_off">Off</string>
+    <string name="settings_reminder_at">Daily at %1$s</string>
+    <string name="settings_edit_goal">Edit current goal</string>
+    <string name="settings_export_json">Export backup (JSON file)</string>
+    <string name="settings_share_json">Share backup (JSON)</string>
+    <string name="settings_import_json">Import backup (JSON file)</string>
+    <string name="settings_save_gallery">Save board image to Gallery</string>
+    <string name="settings_reset_goal">Reset current goal ticks</string>
+    <string name="settings_backup_note">Android Auto Backup is enabled. Exporting a JSON file keeps an extra copy.</string>
+
+    <!-- Stats sheet -->
+    <string name="stats_title">Progress Stats</string>
+    <string name="stats_current_streak">Current streak</string>
+    <string name="stats_best_streak">Best streak</string>
+    <string name="stats_avg_week">Average / week</string>
+    <string name="stats_projected_finish">Projected finish</string>
+    <string name="stats_days_format">%1$d days</string>
+    <string name="stats_day_singular">1 day</string>
+    <string name="stats_complete">Completed!</string>
+    <string name="stats_not_started">Tick a box to calculate</string>
+    <string name="stats_completed_boxes">%1$d of %2$d boxes completed (%3$s)</string>
+
+    <!-- Goals manager -->
+    <string name="goals_title">Savings Goals</string>
+    <string name="goals_new">+ New Goal</string>
+    <string name="goals_active_section">Active</string>
+    <string name="goals_archived_section">Archived</string>
+    <string name="goals_archive">Archive</string>
+    <string name="goals_unarchive">Restore</string>
+    <string name="goals_edit">Edit</string>
+    <string name="goals_meta_format">%1$s of %2$s • %3$d/%4$d boxes</string>
+    <string name="goals_delete_title">Delete \"%1$s\"?</string>
+    <string name="goals_delete_message">This permanently deletes this goal and its ticked log.</string>
+
+    <!-- Create / Edit goal dialog -->
+    <string name="goal_dialog_create">New Goal</string>
+    <string name="goal_dialog_edit">Edit Goal</string>
+    <string name="goal_field_name">Goal Name</string>
+    <string name="goal_field_target">How much to save? (Target)</string>
+    <string name="goal_field_columns">Number of columns</string>
+    <string name="goal_field_start">First Box</string>
+    <string name="goal_field_step">Step (+)</string>
+    <string name="goal_field_count">Boxes</string>
+    <string name="goal_field_year">Target Year</string>
+    <string name="goal_preview_format">%1$d columns: %2$s–%3$s • Exact total: %4$s</string>
+    <string name="goal_preset_classic">20→2000</string>
+    <string name="goal_preset_lakh">Exact 1L (10→1990)</string>
+    <string name="goal_adjust_pill">Goal: %1$s</string>
+    <string name="goal_adjust_title">Adjust Target &amp; Columns</string>
+    <string name="goal_adjust_subtitle">Columns automatically readjust so their sum equals your target exactly.</string>
+    <string name="goal_columns_format">%1$d cols</string>
+    <string name="goal_updated_exact">Committed %1$d columns to total %2$s</string>
+    <string name="goal_target_error">Enter a valid amount</string>
+    <string name="goal_warning_trim_ticks">Note: Reducing from %1$d to %2$d columns will drop ticks above #%2$d.</string>
+    <string name="action_commit">Commit</string>
+    <string name="action_back_goals">Back to goals</string>
+    <string name="select_goal_title">Select your goal</string>
+    <string name="select_goal_subtitle">Choose a savings jar or create a new one</string>
+    <string name="select_goal_total_label">TOTAL ACROSS ALL GOALS</string>
+    <string name="select_goal_active_count">%1$d active goals</string>
+    <string name="select_goal_active_singular">1 active goal</string>
+    <string name="select_goal_new">New goal</string>
+    <string name="goal_name_hint">e.g. Bike, Car, Travel</string>
+    <string name="goal_suggest_bike">Bike</string>
+    <string name="goal_suggest_car">Car</string>
+    <string name="goal_suggest_travel">Travel</string>
+    <string name="goal_suggest_home">Home</string>
+    <string name="goal_suggest_phone">Phone</string>
+    <string name="goal_suggest_emergency">Emergency</string>
+
+    <!-- Ticked Log sheet -->
+    <string name="log_title">Ticked Log (%1$d/%2$d)</string>
+    <string name="log_search_hint">Search amount, box #, or note…</string>
+    <string name="log_filter_all">All</string>
+    <string name="log_filter_notes">Notes</string>
+    <string name="log_filter_week">Last 7 days</string>
+    <string name="log_sort_newest">Newest</string>
+    <string name="log_sort_highest">Highest</string>
+    <string name="log_sort_box">Box #</string>
+    <string name="log_empty">No boxes ticked yet. Tap any amount to start saving!</string>
+    <string name="log_no_matches">No matching ticked boxes.</string>
+    <string name="log_box_meta">Box #%1$d • %2$s</string>
+
+    <!-- Share / Export -->
+    <string name="export_title">Share / Export Board</string>
+    <string name="export_share_image">Share board image</string>
+    <string name="export_save_gallery">Save image to Gallery</string>
+    <string name="export_share_summary">Share text summary</string>
+    <string name="export_summary_text">%1$s: Saved %2$s / %3$s (%4$d/%5$d boxes, %6$s)</string>
+    <string name="export_footer_format">%1$s Complete • %2$s</string>
+
+    <!-- Reset confirm -->
+    <string name="reset_title">Reset all ticked boxes?</string>
+    <string name="reset_message">This clears all %1$d ticked boxes (%2$s) in \"%3$s\". Export a JSON backup first if you want a copy.</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">Daily Savings Reminder</string>
+    <string name="reminder_channel_desc">Optional daily nudge to tick a box in Kudukka</string>
+    <string name="reminder_title">Time to save in %1$s</string>
+    <string name="reminder_body">Saved %1$s so far (%2$d/%3$d boxes). Tap to tick today\'s box!</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Kudukka Progress</string>
+    <string name="widget_description">Shows your saved amount, ticked boxes, and progress bar</string>
+    <string name="widget_boxes_format">%1$d/%2$d boxes</string>
+    <string name="widget_pair_format">Next pair: %1$s</string>
+    <string name="widget_complete">Goal complete</string>
+
+    <!-- Pair-ticking (v2.4.0) -->
+    <string name="pair_card_title">This week\'s pair</string>
+    <string name="pair_single_title">Final box left</string>
+    <string name="pair_week_progress">Pair %1$d of %2$d</string>
+    <string name="pair_steady_label">Steady weekly save</string>
+    <string name="pair_tick_both">Tick both</string>
+    <string name="pair_tick_last">Tick box</string>
+    <string name="pair_complete_title">Pot is full!</string>
+    <string name="pair_complete_sub">All %1$d boxes ticked • %2$s saved</string>
+    <string name="status_ticked_pair">Ticked pair %1$s + %2$s • Saved %3$s</string>
+    <string name="status_undid_pair">Undid pair (%1$s) • Saved %2$s</string>
+    <string name="a11y_box_pair_suggested">%1$s, not ticked, this week\'s pair</string>
+    <string name="a11y_pot_description">Savings pot %1$d percent full</string>
+    <string name="a11y_pair_card">This week\'s pair: %1$s plus %2$s equals %3$s. Pair %4$d of %5$d.</string>
+    <string name="stats_streak_short">%1$dd streak</string>
+    <string name="stats_best_short">Best %1$dd</string>
+    <string name="stats_avg_short">%1$s/wk</string>
+    <string name="stats_eta_short">ETA %1$s</string>
+    <string name="stats_strip_start">Start your streak today</string>
+
+    <!-- Goal completion celebration + developer support (v2.4.1) -->
+    <string name="complete_title">Congratulations! 🎉</string>
+    <string name="complete_subtitle">You filled \"%1$s\" to 100%%.</string>
+    <string name="complete_stat_saved">Total saved</string>
+    <string name="complete_stat_boxes">Boxes completed</string>
+    <string name="complete_stat_days">Days taken</string>
+    <string name="complete_stat_streak">Best streak</string>
+    <string name="complete_days_value">%1$d days</string>
+    <string name="complete_day_one">1 day</string>
+    <string name="complete_share_achievement">Share achievement</string>
+    <string name="complete_start_new_goal">Start a new goal</string>
+    <string name="complete_close">Close</string>
+    <string name="a11y_complete_announce">Congratulations! Goal %1$s complete. %2$s saved across %3$d boxes.</string>
+    <string name="a11y_complete_pot">Completed savings pot, 100 percent full</string>
+
+    <string name="support_row_title">Support the developer</string>
+    <string name="support_row_sub">Optional ₹100 via UPI</string>
+    <string name="support_card_title">Help the developer with your ₹100</string>
+    <string name="support_card_body">If Kudukka helped you save, you can support the developer with ₹100 via UPI.</string>
+    <string name="support_upi_label">UPI ID</string>
+    <string name="support_copy">Copy</string>
+    <string name="support_pay_upi">Pay ₹100 via UPI</string>
+    <string name="support_copied">UPI ID copied: %1$s</string>
+    <string name="support_no_upi_app">No UPI app found. UPI ID copied: %1$s</string>
+    <string name="support_optional_note">Completely optional — thank you for saving with Kudukka.</string>
+    <string name="a11y_support_copy">Copy UPI ID %1$s</string>
+    <string name="a11y_support_pay">Pay 100 rupees via UPI to %1$s</string>
+
+    <!-- Habit bundle (v2.5.0) -->
+    <string name="day_mon">Monday</string>
+    <string name="day_tue">Tuesday</string>
+    <string name="day_wed">Wednesday</string>
+    <string name="day_thu">Thursday</string>
+    <string name="day_fri">Friday</string>
+    <string name="day_sat">Saturday</string>
+    <string name="day_sun">Sunday</string>
+    <string name="settings_saving_day">Weekly saving day</string>
+    <string name="settings_saving_day_title">Choose your weekly saving day</string>
+    <string name="pair_card_day_title">This %1$s\'s pair</string>
+    <string name="pair_card_next_title">Next pair</string>
+    <string name="stats_week_streak">%1$dw streak</string>
+    <string name="stats_best_week_streak">Best %1$dw</string>
+    <string name="reminder_weekly_body">Your %1$s pair is waiting. Saved %2$s so far.</string>
+
+    <string name="catchup_behind_one">1 pair behind — tick 2 pairs this week to catch up</string>
+    <string name="catchup_behind_many">%1$d pairs behind — tick 2 pairs this week to catch up</string>
+    <string name="catchup_tick_two">Tick 2 pairs</string>
+    <string name="catchup_ahead_one">1 pair ahead 🎉</string>
+    <string name="catchup_ahead_many">%1$d pairs ahead 🎉</string>
+    <string name="status_ticked_catchup">Caught up with 2 pairs • Saved %1$s</string>
+
+    <string name="forecast_title">Finish-date forecast</string>
+    <string name="forecast_plan_date">Plan finish: %1$s</string>
+    <string name="forecast_projected">At current pace: %1$s</string>
+    <string name="forecast_plus_one">+1 pair/week → %1$s</string>
+    <string name="forecast_minus_one">−1 pair/week → %1$s</string>
+    <string name="forecast_pace_short">Est. %1$s</string>
+    <string name="forecast_pace_detail">%.1f pairs/week average</string>
+
+    <string name="pot_where_title">Where is this money?</string>
+    <string name="pot_tag_bank">Bank account</string>
+    <string name="pot_tag_cash">Cash pot</string>
+    <string name="pot_tag_rd">RD</string>
+    <string name="pot_tag_other">Other</string>
+    <string name="pot_tag_none">Not set</string>
+    <string name="pot_note_hint">Optional note (e.g. SBI savings, no account #)</string>
+    <string name="pot_check_title">Monthly pot check</string>
+    <string name="pot_check_message">Does your pot match %1$s saved?</string>
+    <string name="pot_check_matches">Matches</string>
+    <string name="pot_check_adjust">Adjust note</string>
+    <string name="pot_check_saved">Pot check saved</string>
+    <string name="pot_check_later">Later</string>
+    <string name="pot_last_checked">Checked %1$s</string>
+    <string name="settings_pot_location">Money location &amp; pot check</string>
+
+    <string name="widget_boxes_day_format">%1$d/%2$d boxes • %3$s</string>
+    <string name="widget_pair_ticked">Pair ticked ✓</string>
+
+    <!-- Rich local notifications (v2.5.1) -->
+    <string name="notif_action_snooze">Snooze</string>
+    <string name="notif_action_open">Open</string>
+    <string name="notif_action_dismiss">Dismiss</string>
+    <string name="notif_catchup_title">%1$s • %2$d pairs to catch up</string>
+    <string name="notif_streak_nudge_body">Your %1$d-week streak ends tomorrow — tick this week\'s pair?</string>
+    <string name="notif_saved_confirm">Saved %1$s 🎉 Week streak: %2$d</string>
+    <string name="notif_milestone_title">%1$s reached %2$d%%! 🎉</string>
+    <string name="notif_milestone_body">Saved %1$s (%2$d/%3$d boxes). Tap to open or share!</string>
+    <string name="settings_goal_notifs">Notifications for this goal</string>
+    <string name="settings_goal_notifs_sub">Allow saving-day reminders &amp; nudges</string>
+    <string name="settings_snooze_time">Snooze time</string>
+    <string name="settings_quiet_hours">Quiet hours</string>
+    <string name="settings_quiet_hours_range">%1$02d:00 – %2$02d:00</string>
+    <string name="settings_quiet_start_title">Quiet hours start</string>
+    <string name="settings_quiet_end_title">Quiet hours end</string>
+    <string name="settings_streak_nudge">Streak-at-risk nudge</string>
+    <string name="settings_streak_nudge_sub">Gentle evening reminder if streak ≥ 2 weeks</string>
+    <string name="settings_milestone_notifs">Milestone notifications</string>
+    <string name="settings_milestone_notifs_sub">Celebrate 25%%, 50%%, 75%%, and 100%%</string>
+
+    <!-- Welcome & About Kudukka — 100% Offline Promise (v2.5.2) -->
+    <string name="welcome_title">Kudukka</string>
+    <string name="welcome_title_ml">കുടുക്ക</string>
+    <string name="welcome_promise">Save a little every week. Fill your pot.</string>
+    <string name="welcome_offline_title">100%% offline — no internet needed.</string>
+    <string name="welcome_offline_sub">No account. Your savings data stays only on your phone.</string>
+    <string name="welcome_point_1">Works without internet</string>
+    <string name="welcome_point_2">No sign-up, no tracking</string>
+    <string name="welcome_point_3">Your data never leaves this device</string>
+    <string name="welcome_exception_note">The only time another app opens is if you tap Pay via UPI or Share — Kudukka itself never connects to the internet.</string>
+    <string name="welcome_start_btn">Start filling</string>
+    <string name="welcome_version">Version %1$s (%2$d)</string>
+    <string name="settings_about_title">About Kudukka</string>
+    <string name="settings_about_sub">100%% offline promise &amp; version</string>
+    <string name="a11y_welcome_pot">Animated Kudukka savings pot</string>
+    <string name="a11y_welcome_lang_en">Switch language to English</string>
+    <string name="a11y_welcome_lang_ml">Switch language to Malayalam</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Kalam100" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/m3_positive</item>
+        <item name="colorOnPrimary">@color/m3_on_positive</item>
+        <item name="colorPrimaryContainer">@color/m3_positive_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_positive_container</item>
+        <item name="colorSecondary">@color/m3_positive_bright</item>
+        <item name="colorOnSecondary">@color/m3_on_positive</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
+    <style name="KalamDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/m3_positive</item>
+        <item name="shapeAppearanceOverlay">@style/KalamDialogShape</item>
+    </style>
+
+    <style name="KalamBottomSheetTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/KalamBottomSheetStyle</item>
+        <item name="colorPrimary">@color/m3_positive</item>
+    </style>
+
+    <style name="KalamBottomSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/KalamSheetShape</item>
+    </style>
+
+    <style name="KalamDialogShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="KalamSheetShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback Material 3 Expressive Dark Palette (Pixel Obsidian + dark-mode tuned positive green) -->
+    <color name="m3_surface">#101412</color>
+    <color name="m3_surface_container">#181D1A</color>
+    <color name="m3_surface_container_low">#141916</color>
+    <color name="m3_surface_container_high">#22272D</color>
+    <color name="m3_surface_container_highest">#2C3238</color>
+    <color name="m3_dock_bg">#EB191F1C</color>
+    <color name="m3_dialog_bg">#191F1C</color>
+
+    <color name="m3_outline">#414B45</color>
+    <color name="m3_outline_variant">#2A332E</color>
+
+    <color name="m3_on_surface">#ECF2EE</color>
+    <color name="m3_on_surface_variant">#9FAEA5</color>
+    <color name="m3_on_surface_muted">#7A8880</color>
+
+    <!-- Uniform calm neutral unticked box color (12.68:1 contrast) -->
+    <color name="m3_tile_unticked">#22272D</color>
+    <color name="m3_tile_unticked_stroke">#303740</color>
+    <color name="m3_tile_unticked_text">#E7EDEA</color>
+
+    <!-- Dark-mode tuned luminous positive green (8.55:1 contrast with #052E16 forest ink) -->
+    <color name="m3_positive">#4ADE80</color>
+    <color name="m3_positive_bright">#6EE79B</color>
+    <color name="m3_positive_rim">#86EFAC</color>
+    <color name="m3_on_positive">#052E16</color>
+    <color name="m3_positive_container">#143322</color>
+    <color name="m3_positive_container_stroke">#226341</color>
+    <color name="m3_on_positive_container">#86EFAC</color>
+
+    <color name="m3_secondary_container">#212824</color>
+    <color name="m3_secondary_container_stroke">#2F3833</color>
+    <color name="m3_on_secondary_container">#DCE6E0</color>
+
+    <color name="m3_track_inactive">#2C3430</color>
+    <color name="m3_ripple">#334ADE80</color>
+    <color name="m3_ripple_neutral">#22FFFFFF</color>
+    <color name="m3_danger">#F87171</color>
+    <color name="m3_note_dot">#86EFAC</color>
+
+    <color name="widget_bg">#181D1A</color>
+    <color name="widget_stroke">#2A332E</color>
+    <color name="widget_text">#ECF2EE</color>
+    <color name="widget_text_muted">#9FAEA5</color>
+    <color name="widget_track">#2C3430</color>
+    <color name="widget_progress">#4ADE80</color>
+
+    <color name="ic_launcher_bg">#15803D</color>
+</resources>

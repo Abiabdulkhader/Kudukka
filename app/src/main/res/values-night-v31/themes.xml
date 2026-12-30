@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep Kudukka's selected Appearance palette cohesive instead of wallpaper Dynamic Colors -->
+    <style name="Theme.Kalam100" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/m3_positive</item>
+        <item name="colorOnPrimary">@color/m3_on_positive</item>
+        <item name="colorPrimaryContainer">@color/m3_positive_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_positive_container</item>
+        <item name="colorSecondary">@color/m3_positive_bright</item>
+        <item name="colorOnSecondary">@color/m3_on_positive</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -382,4 +382,6 @@
     <string name="money_place_custom_title">മറ്റൊരു പേര് നൽകൂ</string>
     <string name="money_place_custom_hint">ഉദാ: RD, വാലറ്റ്</string>
     <string name="msg_money_place_updated">പണം സൂക്ഷിക്കുന്ന ഇടം: %1$s</string>
+    <string name="settings_sound_effects">ശബ്ദ ഇഫക്റ്റുകൾ</string>
+    <string name="settings_sound_effects_sub">നാണയ ശബ്ദങ്ങളും ആഘോഷ ശബ്ദങ്ങളും (സൈലന്റ് മോഡിൽ നിശബ്ദമാകും)</string>
 </resources>

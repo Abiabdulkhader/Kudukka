@@ -36,7 +36,8 @@ object AppStateCodec {
         sb.append("    \"streakNudgeEnabled\": ").append(s.streakNudgeEnabled).append(",\n")
         sb.append("    \"milestoneNotifEnabled\": ").append(s.milestoneNotifEnabled).append(",\n")
         sb.append("    \"welcomeSeen\": ").append(s.welcomeSeen).append(",\n")
-        sb.append("    \"appIcon\": ").append(q(s.appIcon)).append("\n")
+        sb.append("    \"appIcon\": ").append(q(s.appIcon)).append(",\n")
+        sb.append("    \"soundEnabled\": ").append(s.soundEnabled).append("\n")
         sb.append("  },\n")
 
         // Goals
@@ -154,7 +155,8 @@ object AppStateCodec {
             } else {
                 true // Existing users upgrading from v2.5.1 or earlier must NOT be forced through welcome
             },
-            appIcon = AppIconCatalog.validOrDefault(settingsMap?.strVal("appIcon", AppIconCatalog.DEFAULT_ID))
+            appIcon = AppIconCatalog.validOrDefault(settingsMap?.strVal("appIcon", AppIconCatalog.DEFAULT_ID)),
+            soundEnabled = settingsMap?.boolVal("soundEnabled", true) ?: true
         )
 
         val goalsList = (root["goals"] as? List<*>)?.mapNotNull { item ->

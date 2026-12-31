@@ -735,7 +735,8 @@ object Sheets {
         onStreakNudge: (Boolean) -> Unit = {},
         onMilestoneNotifs: (Boolean) -> Unit = {},
         onAboutKudukka: () -> Unit = {},
-        onAppIcon: () -> Unit = {}
+        onAppIcon: () -> Unit = {},
+        onSoundEnabled: (Boolean) -> Unit = {}
     ) {
         val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
         val root = sheetContainer(activity)
@@ -803,6 +804,14 @@ object Sheets {
             activity.getString(R.string.settings_confirm_untick_sub),
             s.confirmUntick
         ) { checked -> onConfirmUntick(checked) })
+
+        // Sound effects switch (default ON)
+        list.addView(switchRow(
+            activity,
+            activity.getString(R.string.settings_sound_effects),
+            activity.getString(R.string.settings_sound_effects_sub),
+            s.soundEnabled
+        ) { checked -> onSoundEnabled(checked) })
 
         // Daily reminder switch + time picker
         val reminderSub = if (s.reminderEnabled) {

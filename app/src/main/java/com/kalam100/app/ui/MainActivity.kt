@@ -112,6 +112,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ivMoneyPlaceIcon: ImageView
     private lateinit var tvMoneyPlaceInitial: TextView
     private lateinit var kudukkaPot: KudukkaPotView
+    private lateinit var sfx: SoundEffects
     private lateinit var wavyProgress: WavyProgressView
     private lateinit var savingsGrid: SavingsGridView
     private lateinit var btnUndo: com.google.android.material.button.MaterialButton
@@ -180,6 +181,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         KalamColors.activeAccent = viewModel.current().settings.accentTheme
+        sfx = SoundEffects(this).apply { enabled = viewModel.current().settings.soundEnabled }
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
 
@@ -205,14 +207,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onDestroy() {
+        if (::sfx.isInitialized) sfx.release()
+        super.onDestroy()
+    }
+
     private fun showWelcomeScreen(isAboutMode: Boolean) {
         val app = viewModel.current()
         Sheets.showWelcomeDialog(
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.6.2",
-            versionCode = 18,
+            versionName = "2.6.3",
+            versionCode = 19,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -364,6 +371,9 @@ class MainActivity : AppCompatActivity() {
     @android.annotation.SuppressLint("ClickableViewAccessibility")
     private fun attachExpressiveSpring(view: View) {
         view.setOnTouchListener { v, event ->
+            if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
+                sfx.playTap()
+            }
             if (!android.animation.ValueAnimator.areAnimatorsEnabled()) return@setOnTouchListener false
             when (event.actionMasked) {
                 android.view.MotionEvent.ACTION_DOWN -> {
@@ -529,13 +539,17 @@ class MainActivity : AppCompatActivity() {
             val newCount = g.checkedCount()
             val hitMilestone = (prevCount until newCount).any { c -> isMilestone(c + 1, g.boxCount) }
             if (!wasComplete && g.isComplete()) {
+                sfx.playGoalComplete()
                 kudukkaPot.celebrateMilestone()
                 savingsGrid.triggerCelebration(isFull = true)
                 showGoalCompleteCelebration(g)
             } else if (hitMilestone) {
+                sfx.playMilestone()
                 kudukkaPot.celebrateMilestone()
                 savingsGrid.triggerCelebration(isFull = false)
                 showSnack(getString(R.string.msg_milestone, newCount, g.boxCount))
+            } else {
+                sfx.playPairComplete()
             }
         }
 
@@ -598,6 +612,7 @@ class MainActivity : AppCompatActivity() {
             if (undone == null) {
                 showSnack(getString(R.string.msg_nothing_undo))
             } else {
+                sfx.playUndo()
                 popView(tvSavedAmount, 1.07f)
                 popView(tvCheckedCount, 1.08f)
                 val s = viewModel.current().settings
@@ -796,6 +811,7 @@ class MainActivity : AppCompatActivity() {
     private fun render(appState: AppState, animateIndex: Int) {
         val goal = appState.activeGoal
         val s = appState.settings
+        sfx.enabled = s.soundEnabled
         KalamColors.activeAccent = if (showingBoard) {
             KalamColors.effectiveAccent(goal, s)
         } else {
@@ -1503,12 +1519,18 @@ class MainActivity : AppCompatActivity() {
         popView(kudukkaPot, 1.12f)
 
         if (nowTicked && !wasComplete && goal.isComplete()) {
+            sfx.playGoalComplete()
             kudukkaPot.celebrateMilestone()
             savingsGrid.triggerCelebration(isFull = true)
             showGoalCompleteCelebration(goal)
         } else if (nowTicked && isMilestone(newCount, goal.boxCount)) {
+            sfx.playMilestone()
             kudukkaPot.celebrateMilestone()
             showSnack(getString(R.string.msg_milestone, newCount, goal.boxCount))
+        } else if (nowTicked) {
+            sfx.playCoin()
+        } else {
+            sfx.playUndo()
         }
     }
 
@@ -1707,6 +1729,11 @@ class MainActivity : AppCompatActivity() {
                     viewModel.updateAppIcon(iconId)
                     showSnack(getString(R.string.msg_app_icon_changed, label))
                 }
+            },
+            onSoundEnabled = { enabled ->
+                sfx.enabled = enabled
+                viewModel.updateSoundEnabled(enabled)
+                if (enabled) sfx.playCoin()
             }
         )
     }

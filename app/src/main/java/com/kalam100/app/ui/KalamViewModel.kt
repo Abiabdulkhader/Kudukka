@@ -166,6 +166,11 @@ class KalamViewModel(application: Application) : AndroidViewModel(application) {
         AppIconSwitcher.apply(getApplication(), safeId)
     }
 
+    fun updateSoundEnabled(enabled: Boolean) {
+        val app = current()
+        persist(app.copy(settings = app.settings.copy(soundEnabled = enabled)), synchronous = false, animateIndex = -1)
+    }
+
     fun updateGoalAccentTheme(goalId: String, accentTheme: String) {
         val app = current()
         val target = app.goals.firstOrNull { it.id == goalId } ?: return

@@ -382,4 +382,6 @@
     <string name="money_place_custom_title">Custom money place</string>
     <string name="money_place_custom_hint">e.g. RD, Wallet, Cash box</string>
     <string name="msg_money_place_updated">Money place: %1$s</string>
+    <string name="settings_sound_effects">Sound effects</string>
+    <string name="settings_sound_effects_sub">Coin clinks, celebrations &amp; soft taps (respects silent mode)</string>
 </resources>

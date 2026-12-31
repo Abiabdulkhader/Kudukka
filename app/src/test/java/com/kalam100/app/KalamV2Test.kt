@@ -762,5 +762,25 @@ class KalamV2Test {
         assertEquals("other", decoded.goals.first { it.id == "g3" }.potLocationTag)
         assertEquals("Wallet", decoded.goals.first { it.id == "g3" }.potLocationNote)
     }
+
+    @Test
+    fun soundEnabledPersistenceAndDefaultOn() {
+        // Default is ON
+        assertTrue(AppSettings().soundEnabled)
+
+        // OFF persists cleanly across JSON round-trip
+        val offState = AppState(settings = AppSettings(soundEnabled = false))
+        val decodedOff = AppStateCodec.decodeAny(AppStateCodec.encodeAppState(offState))
+        assertFalse(decodedOff.settings.soundEnabled)
+
+        // ON persists cleanly
+        val onState = AppState(settings = AppSettings(soundEnabled = true))
+        val decodedOn = AppStateCodec.decodeAny(AppStateCodec.encodeAppState(onState))
+        assertTrue(decodedOn.settings.soundEnabled)
+
+        // Upgrading from v2.6.2 JSON (no soundEnabled key) defaults to ON
+        val v262Json = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","accentTheme":"red"},"goals":[{"id":"primary","title":"Bike"}]}"""
+        assertTrue(AppStateCodec.decodeAny(v262Json).settings.soundEnabled)
+    }
 }
 

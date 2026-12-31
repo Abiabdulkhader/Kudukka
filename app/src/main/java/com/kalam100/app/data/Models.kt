@@ -280,7 +280,8 @@ data class AppSettings(
     val streakNudgeEnabled: Boolean = true,
     val milestoneNotifEnabled: Boolean = true,
     val welcomeSeen: Boolean = false,
-    val appIcon: String = AppIconCatalog.DEFAULT_ID
+    val appIcon: String = AppIconCatalog.DEFAULT_ID,
+    val soundEnabled: Boolean = true
 ) {
     fun currencyPillText(): String = CurrencyCatalog.pillLabel(currencyCode, currencySymbol)
 

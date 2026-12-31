@@ -202,7 +202,38 @@ class MainActivity : AppCompatActivity() {
         if (savedScrollY > 0) {
             mainScroll.post { mainScroll.scrollTo(0, savedScrollY) }
         }
-        if (!viewModel.current().settings.welcomeSeen) {
+        val curSettings = viewModel.current().settings
+        if (!curSettings.introSeen) {
+            rootContainer.post {
+                PotIntroOverlay.show(this, sfx) {
+                    viewModel.markIntroSeen()
+                    val afterIntro = viewModel.current().settings
+                    if (!afterIntro.namePromptSeen) {
+                        Sheets.showNamePromptDialog(
+                            activity = this,
+                            currentName = afterIntro.userName,
+                            isFirstTime = true
+                        ) { name ->
+                            viewModel.saveUserName(name, markPromptSeen = true)
+                            if (!viewModel.current().settings.welcomeSeen) {
+                                showWelcomeScreen(isAboutMode = false)
+                            }
+                        }
+                    } else if (!afterIntro.welcomeSeen) {
+                        showWelcomeScreen(isAboutMode = false)
+                    }
+                }
+            }
+        } else if (!curSettings.namePromptSeen) {
+            rootContainer.post {
+                Sheets.showNamePromptDialog(this, curSettings.userName, isFirstTime = true) { name ->
+                    viewModel.saveUserName(name, markPromptSeen = true)
+                    if (!viewModel.current().settings.welcomeSeen) {
+                        showWelcomeScreen(isAboutMode = false)
+                    }
+                }
+            }
+        } else if (!curSettings.welcomeSeen) {
             rootContainer.post { showWelcomeScreen(isAboutMode = false) }
         }
     }
@@ -218,8 +249,8 @@ class MainActivity : AppCompatActivity() {
             activity = this,
             state = app,
             isAboutMode = isAboutMode,
-            versionName = "2.6.3",
-            versionCode = 19,
+            versionName = "2.6.4",
+            versionCode = 20,
             onLanguageSwitch = { lang ->
                 viewModel.updateLanguage(lang)
             },
@@ -1209,6 +1240,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        val periodPhrase = when (com.kalam100.app.data.GreetingHelper.currentPeriod()) {
+            com.kalam100.app.data.GreetingHelper.Period.MORNING -> getString(R.string.greeting_morning)
+            com.kalam100.app.data.GreetingHelper.Period.AFTERNOON -> getString(R.string.greeting_afternoon)
+            com.kalam100.app.data.GreetingHelper.Period.EVENING -> getString(R.string.greeting_evening)
+            com.kalam100.app.data.GreetingHelper.Period.NIGHT -> getString(R.string.greeting_night)
+        }
+        val greetingText = com.kalam100.app.data.GreetingHelper.formatGreeting(periodPhrase, s.userName)
+        val homePal = KalamColors.colorsFor(this, s.accentTheme)
+        goalsHomeList.addView(TextView(this).apply {
+            text = greetingText
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 23f)
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            setTextColor(homePal.onSurface)
+            setPadding(dp(6), dp(2), dp(6), dp(6))
+        })
+
         if (active.isNotEmpty()) {
             goalsHomeList.addView(sectionHeader(getString(R.string.home_pots_section)))
             active.forEach { goal ->
@@ -1734,6 +1781,15 @@ class MainActivity : AppCompatActivity() {
                 sfx.enabled = enabled
                 viewModel.updateSoundEnabled(enabled)
                 if (enabled) sfx.playCoin()
+            },
+            onEditName = {
+                Sheets.showNamePromptDialog(
+                    activity = this,
+                    currentName = viewModel.current().settings.userName,
+                    isFirstTime = false
+                ) { name ->
+                    viewModel.saveUserName(name, markPromptSeen = true)
+                }
             }
         )
     }

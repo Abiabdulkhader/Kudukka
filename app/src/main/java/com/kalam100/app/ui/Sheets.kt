@@ -736,7 +736,8 @@ object Sheets {
         onMilestoneNotifs: (Boolean) -> Unit = {},
         onAboutKudukka: () -> Unit = {},
         onAppIcon: () -> Unit = {},
-        onSoundEnabled: (Boolean) -> Unit = {}
+        onSoundEnabled: (Boolean) -> Unit = {},
+        onEditName: () -> Unit = {}
     ) {
         val dialog = BottomSheetDialog(activity, R.style.KalamBottomSheetTheme)
         val root = sheetContainer(activity)
@@ -795,6 +796,12 @@ object Sheets {
                 }
                 .setNegativeButton(R.string.action_cancel, null)
                 .show()
+        })
+
+        // Your name (used in Home time-of-day greeting)
+        val nameSub = s.userName.ifBlank { activity.getString(R.string.settings_your_name_unset) }
+        list.addView(settingRow(activity, activity.getString(R.string.settings_your_name), nameSub) {
+            dialog.dismiss(); onEditName()
         })
 
         // Confirm before unticking switch
@@ -2421,5 +2428,60 @@ object Sheets {
             }
             .setNegativeButton(R.string.action_cancel, null)
             .show()
+    }
+
+    /**
+     * Friendly name prompt shown once right after the first-launch pot intro,
+     * and reusable anytime from Settings -> Your name.
+     */
+    fun showNamePromptDialog(
+        activity: AppCompatActivity,
+        currentName: String,
+        isFirstTime: Boolean,
+        onDone: (String) -> Unit
+    ) {
+        val pal = KalamColors.current(activity)
+        val wrap = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(activity, 22), dp(activity, 12), dp(activity, 22), dp(activity, 4))
+        }
+        wrap.addView(TextView(activity).apply {
+            text = activity.getString(R.string.name_prompt_sub)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            setTextColor(pal.onSurfaceVariant)
+            setPadding(0, 0, 0, dp(activity, 12))
+        })
+        val input = EditText(activity).apply {
+            hint = activity.getString(R.string.name_prompt_hint)
+            setText(currentName)
+            setSelection(text.length)
+            setSingleLine(true)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
+            setTextColor(pal.onSurface)
+            setHintTextColor(pal.onSurfaceVariant)
+        }
+        wrap.addView(input)
+
+        val posLabel = if (isFirstTime) R.string.name_prompt_continue else R.string.action_save
+        val negLabel = if (isFirstTime) R.string.name_prompt_skip else R.string.action_cancel
+
+        val dialog = MaterialAlertDialogBuilder(activity, R.style.KalamDialogTheme)
+            .setTitle(R.string.name_prompt_title)
+            .setView(wrap)
+            .setPositiveButton(posLabel) { _, _ ->
+                val flag = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                    HapticFeedbackConstants.CONFIRM
+                } else {
+                    HapticFeedbackConstants.VIRTUAL_KEY
+                }
+                input.performHapticFeedback(flag)
+                onDone(input.text.toString().trim())
+            }
+            .setNegativeButton(negLabel) { _, _ ->
+                if (isFirstTime) onDone(currentName.trim())
+            }
+            .setCancelable(!isFirstTime)
+            .create()
+        dialog.show()
     }
 }

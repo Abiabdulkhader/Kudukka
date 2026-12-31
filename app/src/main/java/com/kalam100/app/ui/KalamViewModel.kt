@@ -171,6 +171,21 @@ class KalamViewModel(application: Application) : AndroidViewModel(application) {
         persist(app.copy(settings = app.settings.copy(soundEnabled = enabled)), synchronous = false, animateIndex = -1)
     }
 
+    fun markIntroSeen() {
+        val app = current()
+        if (app.settings.introSeen) return
+        persist(app.copy(settings = app.settings.copy(introSeen = true)), synchronous = true, animateIndex = -1)
+    }
+
+    fun saveUserName(name: String, markPromptSeen: Boolean = true) {
+        val app = current()
+        val next = app.settings.copy(
+            userName = name.trim(),
+            namePromptSeen = app.settings.namePromptSeen || markPromptSeen
+        )
+        persist(app.copy(settings = next), synchronous = true, animateIndex = -1)
+    }
+
     fun updateGoalAccentTheme(goalId: String, accentTheme: String) {
         val app = current()
         val target = app.goals.firstOrNull { it.id == goalId } ?: return

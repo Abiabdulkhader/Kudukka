@@ -37,7 +37,10 @@ object AppStateCodec {
         sb.append("    \"milestoneNotifEnabled\": ").append(s.milestoneNotifEnabled).append(",\n")
         sb.append("    \"welcomeSeen\": ").append(s.welcomeSeen).append(",\n")
         sb.append("    \"appIcon\": ").append(q(s.appIcon)).append(",\n")
-        sb.append("    \"soundEnabled\": ").append(s.soundEnabled).append("\n")
+        sb.append("    \"soundEnabled\": ").append(s.soundEnabled).append(",\n")
+        sb.append("    \"userName\": ").append(q(s.userName)).append(",\n")
+        sb.append("    \"introSeen\": ").append(s.introSeen).append(",\n")
+        sb.append("    \"namePromptSeen\": ").append(s.namePromptSeen).append("\n")
         sb.append("  },\n")
 
         // Goals
@@ -156,7 +159,18 @@ object AppStateCodec {
                 true // Existing users upgrading from v2.5.1 or earlier must NOT be forced through welcome
             },
             appIcon = AppIconCatalog.validOrDefault(settingsMap?.strVal("appIcon", AppIconCatalog.DEFAULT_ID)),
-            soundEnabled = settingsMap?.boolVal("soundEnabled", true) ?: true
+            soundEnabled = settingsMap?.boolVal("soundEnabled", true) ?: true,
+            userName = settingsMap?.strVal("userName", "")?.trim() ?: "",
+            introSeen = if (settingsMap?.containsKey("introSeen") == true) {
+                settingsMap.boolVal("introSeen", true)
+            } else {
+                true // Existing users upgrading from v2.6.3 or earlier go straight to Home
+            },
+            namePromptSeen = if (settingsMap?.containsKey("namePromptSeen") == true) {
+                settingsMap.boolVal("namePromptSeen", true)
+            } else {
+                true // Existing users upgrading are not blocked by first-time name prompt
+            }
         )
 
         val goalsList = (root["goals"] as? List<*>)?.mapNotNull { item ->

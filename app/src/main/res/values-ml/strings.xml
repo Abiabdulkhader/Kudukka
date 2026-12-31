@@ -384,4 +384,16 @@
     <string name="msg_money_place_updated">പണം സൂക്ഷിക്കുന്ന ഇടം: %1$s</string>
     <string name="settings_sound_effects">ശബ്ദ ഇഫക്റ്റുകൾ</string>
     <string name="settings_sound_effects_sub">നാണയ ശബ്ദങ്ങളും ആഘോഷ ശബ്ദങ്ങളും (സൈലന്റ് മോഡിൽ നിശബ്ദമാകും)</string>
+    <string name="greeting_morning">സുപ്രഭാതം</string>
+    <string name="greeting_afternoon">ശുഭ മധ്യാഹ്നം</string>
+    <string name="greeting_evening">ശുഭ സായാഹ്നം</string>
+    <string name="greeting_night">ശുഭരാത്രി</string>
+    <string name="intro_tap_to_skip">ഒഴിവാക്കാൻ എവിടെയും തൊടൂ</string>
+    <string name="name_prompt_title">നിങ്ങളുടെ പേരെന്താണ്?</string>
+    <string name="name_prompt_sub">ഹോം സ്ക്രീനിൽ അഭിവാദ്യം ചെയ്യാൻ ഇത് ഉപയോഗിക്കും. ഫോണിൽ മാത്രം സേവ് ചെയ്യുന്നു.</string>
+    <string name="name_prompt_hint">നിങ്ങളുടെ പേര്</string>
+    <string name="name_prompt_continue">തുടരൂ</string>
+    <string name="name_prompt_skip">ഒഴിവാക്കൂ</string>
+    <string name="settings_your_name">നിങ്ങളുടെ പേര്</string>
+    <string name="settings_your_name_unset">നൽകിയിട്ടില്ല — ചേർക്കാൻ തൊടൂ</string>
 </resources>

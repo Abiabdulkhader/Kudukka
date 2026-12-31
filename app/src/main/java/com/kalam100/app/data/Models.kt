@@ -281,7 +281,10 @@ data class AppSettings(
     val milestoneNotifEnabled: Boolean = true,
     val welcomeSeen: Boolean = false,
     val appIcon: String = AppIconCatalog.DEFAULT_ID,
-    val soundEnabled: Boolean = true
+    val soundEnabled: Boolean = true,
+    val userName: String = "",
+    val introSeen: Boolean = false,
+    val namePromptSeen: Boolean = false
 ) {
     fun currencyPillText(): String = CurrencyCatalog.pillLabel(currencyCode, currencySymbol)
 

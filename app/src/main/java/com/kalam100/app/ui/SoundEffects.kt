@@ -23,6 +23,8 @@ class SoundEffects(context: Context) {
     private val idComplete: Int
     private val idTap: Int
     private val idUndo: Int
+    private val idPotThud: Int
+    private val idPotFill: Int
 
     @Volatile
     var enabled: Boolean = true
@@ -45,6 +47,8 @@ class SoundEffects(context: Context) {
         idComplete = soundPool?.let { runCatching { it.load(appContext, R.raw.sfx_complete, 1) }.getOrDefault(0) } ?: 0
         idTap = soundPool?.let { runCatching { it.load(appContext, R.raw.sfx_tap, 1) }.getOrDefault(0) } ?: 0
         idUndo = soundPool?.let { runCatching { it.load(appContext, R.raw.sfx_undo, 1) }.getOrDefault(0) } ?: 0
+        idPotThud = soundPool?.let { runCatching { it.load(appContext, R.raw.sfx_pot_thud, 1) }.getOrDefault(0) } ?: 0
+        idPotFill = soundPool?.let { runCatching { it.load(appContext, R.raw.sfx_pot_fill, 1) }.getOrDefault(0) } ?: 0
     }
 
     private fun canPlay(): Boolean {
@@ -66,6 +70,8 @@ class SoundEffects(context: Context) {
     fun playGoalComplete() = play(idComplete, 0.58f, 1.0f)
     fun playTap() = play(idTap, 0.16f, 1.0f)
     fun playUndo() = play(idUndo, 0.34f, 1.0f)
+    fun playPotThud() = play(idPotThud, 0.46f, 1.0f)
+    fun playPotFill() = play(idPotFill, 0.42f, 1.0f)
 
     fun release() {
         runCatching { soundPool?.release() }

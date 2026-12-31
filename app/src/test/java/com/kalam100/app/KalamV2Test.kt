@@ -782,5 +782,42 @@ class KalamV2Test {
         val v262Json = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","accentTheme":"red"},"goals":[{"id":"primary","title":"Bike"}]}"""
         assertTrue(AppStateCodec.decodeAny(v262Json).settings.soundEnabled)
     }
+
+    @Test
+    fun greetingHelperAndIntroNameMigration() {
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.MORNING, com.kalam100.app.data.GreetingHelper.periodForHour(5))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.MORNING, com.kalam100.app.data.GreetingHelper.periodForHour(11))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.AFTERNOON, com.kalam100.app.data.GreetingHelper.periodForHour(12))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.AFTERNOON, com.kalam100.app.data.GreetingHelper.periodForHour(16))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.EVENING, com.kalam100.app.data.GreetingHelper.periodForHour(17))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.EVENING, com.kalam100.app.data.GreetingHelper.periodForHour(20))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.NIGHT, com.kalam100.app.data.GreetingHelper.periodForHour(21))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.NIGHT, com.kalam100.app.data.GreetingHelper.periodForHour(0))
+        assertEquals(com.kalam100.app.data.GreetingHelper.Period.NIGHT, com.kalam100.app.data.GreetingHelper.periodForHour(4))
+
+        assertEquals("Good morning, Abi!", com.kalam100.app.data.GreetingHelper.formatGreeting("Good morning", "Abi"))
+        assertEquals("Good morning!", com.kalam100.app.data.GreetingHelper.formatGreeting("Good morning", ""))
+        assertEquals("Good morning!", com.kalam100.app.data.GreetingHelper.formatGreeting("Good morning", "   "))
+
+        // Fresh install defaults: introSeen=false, namePromptSeen=false, userName=""
+        val fresh = AppSettings()
+        assertFalse(fresh.introSeen)
+        assertFalse(fresh.namePromptSeen)
+        assertEquals("", fresh.userName)
+
+        // Round-trip persistence
+        val saved = AppState(settings = AppSettings(userName = "Abi", introSeen = true, namePromptSeen = true))
+        val decoded = AppStateCodec.decodeAny(AppStateCodec.encodeAppState(saved))
+        assertEquals("Abi", decoded.settings.userName)
+        assertTrue(decoded.settings.introSeen)
+        assertTrue(decoded.settings.namePromptSeen)
+
+        // Existing users upgrading from v2.6.3 JSON (no introSeen/namePromptSeen) open straight to Home
+        val v263Json = """{"version":4,"activeGoalId":"primary","settings":{"currencyCode":"INR","soundEnabled":true},"goals":[{"id":"primary","title":"Bike"}]}"""
+        val migrated = AppStateCodec.decodeAny(v263Json)
+        assertTrue(migrated.settings.introSeen)
+        assertTrue(migrated.settings.namePromptSeen)
+        assertEquals("", migrated.settings.userName)
+    }
 }
 

@@ -384,4 +384,16 @@
     <string name="msg_money_place_updated">Money place: %1$s</string>
     <string name="settings_sound_effects">Sound effects</string>
     <string name="settings_sound_effects_sub">Coin clinks, celebrations &amp; soft taps (respects silent mode)</string>
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Good night</string>
+    <string name="intro_tap_to_skip">Tap anywhere to skip</string>
+    <string name="name_prompt_title">What should we call you?</string>
+    <string name="name_prompt_sub">We\'ll greet you on your home screen. Saved only on your phone.</string>
+    <string name="name_prompt_hint">Your name</string>
+    <string name="name_prompt_continue">Continue</string>
+    <string name="name_prompt_skip">Skip</string>
+    <string name="settings_your_name">Your name</string>
+    <string name="settings_your_name_unset">Not set — tap to add</string>
 </resources>
